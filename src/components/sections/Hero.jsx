@@ -125,6 +125,13 @@ export default function Hero() {
             </button>
 
             <button
+              onClick={() => document.getElementById('resume')?.scrollIntoView({ behavior: 'smooth' })}
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-white/[0.04] border border-white/[0.1] text-zinc-200 hover:bg-white/[0.08] hover:border-white/20 transition-all"
+            >
+              View Resume
+            </button>
+
+            <button
               onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
               className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-white/[0.04] border border-white/[0.1] text-zinc-200 hover:bg-white/[0.08] hover:border-white/20 transition-all"
             >

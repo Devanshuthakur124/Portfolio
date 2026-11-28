@@ -6,6 +6,7 @@ import Timeline from './components/sections/Timeline'
 import Skills from './components/sections/Skills'
 import Certifications from './components/sections/Certifications'
 import Experience from './components/sections/Experience'
+import Resume from './components/sections/Resume'
 import Contact from './components/sections/Contact'
 import Footer from './components/Footer'
 import ScrollProgress from './components/ScrollProgress'
@@ -31,6 +32,7 @@ function App() {
         <Skills />
         <Certifications />
         <Experience />
+        <Resume />
         <Contact />
       </main>
 
