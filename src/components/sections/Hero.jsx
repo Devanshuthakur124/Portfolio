@@ -124,12 +124,14 @@ export default function Hero() {
               <ArrowRight size={16} />
             </button>
 
-            <button
-              onClick={() => document.getElementById('resume')?.scrollIntoView({ behavior: 'smooth' })}
+            <a
+              href="/Devanshu_Thakur_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-white/[0.04] border border-white/[0.1] text-zinc-200 hover:bg-white/[0.08] hover:border-white/20 transition-all"
             >
               View Resume
-            </button>
+            </a>
 
             <button
               onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
