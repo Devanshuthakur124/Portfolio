@@ -1,251 +1,116 @@
-import { useState, useEffect, useRef, useCallback } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Brain, Code2, Boxes, Cpu, Cloud, Sparkles } from 'lucide-react'
 import { FadeInUp } from '../ui/Motion'
 import { skillCategories } from '../../data/skills'
 
-// 24-key 3D Isometric Keyboard mapped to Devanshu's real skills + musical frequencies
-const keyboardRows = [
-  [
-    { key: '1', skill: 'React.js', color: '#00E5FF', textDark: true, devicon: 'devicon-react-original', freq: 261.63 },
-    { key: '2', skill: 'Postman', color: '#FF3D00', devicon: 'devicon-postman-plain', freq: 293.66 },
-    { key: '3', skill: 'FastAPI', color: '#009688', devicon: 'devicon-fastapi-plain', freq: 329.63 },
-    { key: '4', skill: 'MongoDB', color: '#00E676', textDark: true, devicon: 'devicon-mongodb-plain', freq: 349.23 },
-    { key: '5', skill: 'Django REST', color: '#092E20', devicon: 'devicon-django-plain', freq: 392.00 },
-    { key: '6', skill: 'Vite', color: '#646CFF', devicon: 'devicon-vitejs-plain', freq: 440.00 },
-  ],
-  [
-    { key: 'q', skill: 'C / C++', color: '#2979FF', devicon: 'devicon-cplusplus-plain', freq: 493.88 },
-    { key: 'w', skill: 'Python', color: '#FFAB00', textDark: true, devicon: 'devicon-python-plain', freq: 523.25 },
-    { key: 'e', skill: 'Java', color: '#F50057', devicon: 'devicon-java-plain', freq: 587.33 },
-    { key: 'r', skill: 'Node.js', color: '#339933', devicon: 'devicon-nodejs-plain', freq: 659.25 },
-    { key: 't', skill: 'JavaScript', color: '#AEEA00', textDark: true, devicon: 'devicon-javascript-plain', freq: 698.46 },
-    { key: 'y', skill: 'HTML5', color: '#FF5252', devicon: 'devicon-html5-plain', freq: 783.99 },
-  ],
-  [
-    { key: 'a', skill: 'CSS3', color: '#00B0FF', devicon: 'devicon-css3-plain', freq: 880.00 },
-    { key: 's', skill: 'Express.js', color: '#374151', devicon: 'devicon-express-original', freq: 987.77 },
-    { key: 'd', skill: 'SQL', color: '#3D5AFE', devicon: 'devicon-mysql-plain', freq: 1046.50 },
-    { key: 'f', skill: 'Pandas', color: '#AA00FF', devicon: 'devicon-pandas-plain', freq: 1174.66 },
-    { key: 'g', skill: 'NumPy', color: '#18FFFF', textDark: true, devicon: 'devicon-numpy-plain', freq: 1318.51 },
-    { key: 'h', skill: 'Data Analysis', color: '#FF9100', textDark: true, lucide: Cpu, freq: 1396.91 },
-  ],
-  [
-    { key: 'z', skill: 'Scikit-learn / ML', color: '#FF6D00', devicon: 'devicon-scikitlearn-plain', freq: 1567.98 },
-    { key: 'x', skill: 'Git & GitHub', color: '#DD2C00', devicon: 'devicon-git-plain', freq: 1760.00 },
-    { key: 'c', skill: 'Random Forest', color: '#64DD17', textDark: true, lucide: Boxes, freq: 1975.53 },
-    { key: 'v', skill: 'VS Code', color: '#00B8D4', devicon: 'devicon-vscode-plain', freq: 2093.00 },
-    { key: 'b', skill: 'Groq API & LLMs', color: '#C51162', lucide: Brain, freq: 2349.32 },
-    { key: 'n', skill: 'Cloud & Render', color: '#FFC400', textDark: true, lucide: Cloud, freq: 2637.02 },
-  ],
+const rowOneSkills = [
+  { name: 'React.js', level: 'Frontend', devicon: 'devicon-react-original colored' },
+  { name: 'Python', level: 'Core', devicon: 'devicon-python-plain colored' },
+  { name: 'JavaScript', level: 'Frontend', devicon: 'devicon-javascript-plain colored' },
+  { name: 'FastAPI', level: 'Backend', devicon: 'devicon-fastapi-plain colored' },
+  { name: 'Django REST', level: 'Backend', devicon: 'devicon-django-plain' },
+  { name: 'Node.js', level: 'Backend', devicon: 'devicon-nodejs-plain colored' },
+  { name: 'MongoDB', level: 'Database', devicon: 'devicon-mongodb-plain colored' },
+  { name: 'Java', level: 'Core', devicon: 'devicon-java-plain colored' },
 ]
 
-const allKeys = keyboardRows.flat()
+const rowTwoSkills = [
+  { name: 'Scikit-learn', level: 'AI / ML', devicon: 'devicon-scikitlearn-plain colored' },
+  { name: 'C++', level: 'Core', devicon: 'devicon-cplusplus-plain colored' },
+  { name: 'Express.js', level: 'Backend', devicon: 'devicon-express-original' },
+  { name: 'SQL', level: 'Database', devicon: 'devicon-mysql-plain colored' },
+  { name: 'HTML5', level: 'Frontend', devicon: 'devicon-html5-plain colored' },
+  { name: 'CSS3', level: 'Frontend', devicon: 'devicon-css3-plain colored' },
+  { name: 'Git & GitHub', level: 'Tools', devicon: 'devicon-git-plain colored' },
+  { name: 'Vite', level: 'Frontend', devicon: 'devicon-vitejs-plain colored' },
+]
+
+function MarqueeRow({ items, direction = 'left' }) {
+  const trackClass = direction === 'left' ? 'marquee-track-left' : 'marquee-track-right'
+  return (
+    <div className="relative overflow-hidden py-2 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+      <div className={`${trackClass} gap-4`}>
+        {[...items, ...items].map((skill, idx) => (
+          <div
+            key={`${skill.name}-${idx}`}
+            className="bento-card rounded-xl px-5 py-3.5 flex items-center gap-3.5 min-w-[200px] shrink-0"
+          >
+            <i className={`${skill.devicon} text-2xl`} />
+            <div>
+              <p className="text-sm font-bold text-zinc-100 leading-tight">{skill.name}</p>
+              <p className="font-mono-tech text-[10px] text-zinc-500 uppercase mt-0.5">
+                {skill.level}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
 
 export default function Skills() {
-  const [activeKey, setActiveKey] = useState(null)
-  const [activeSkill, setActiveSkill] = useState('Hover or press a key')
-  const [rotation, setRotation] = useState({ x: 58, z: -42 })
-  const [showList, setShowList] = useState(false)
-
-  const draggingRef = useRef(false)
-  const prevMouseRef = useRef({ x: 0, y: 0 })
-  const audioCtxRef = useRef(null)
-
-  const playNote = useCallback((freq) => {
-    try {
-      if (!audioCtxRef.current) {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext
-        if (!AudioCtx) return
-        audioCtxRef.current = new AudioCtx()
-      }
-      const ctx = audioCtxRef.current
-      if (ctx.state === 'suspended') ctx.resume()
-
-      const osc = ctx.createOscillator()
-      const gain = ctx.createGain()
-      osc.type = 'sine'
-      osc.frequency.setValueAtTime(freq, ctx.currentTime)
-      gain.gain.setValueAtTime(0.25, ctx.currentTime)
-      gain.gain.exponentialRampToValueAtTime(0.005, ctx.currentTime + 0.45)
-
-      osc.connect(gain)
-      gain.connect(ctx.destination)
-      osc.start()
-      osc.stop(ctx.currentTime + 0.5)
-    } catch {
-      // Ignore audio errors if blocked before user gesture
-    }
-  }, [])
-
-  const triggerKey = useCallback(
-    (item) => {
-      setActiveKey(item.key)
-      setActiveSkill(item.skill)
-      playNote(item.freq)
-    },
-    [playNote]
-  )
-
-  const releaseKey = useCallback(() => {
-    setActiveKey(null)
-  }, [])
-
-  useEffect(() => {
-    const onKeyDown = (e) => {
-      if (e.repeat || ['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return
-      const found = allKeys.find((k) => k.key === e.key.toLowerCase())
-      if (found) triggerKey(found)
-    }
-    const onKeyUp = (e) => {
-      const found = allKeys.find((k) => k.key === e.key.toLowerCase())
-      if (found) releaseKey()
-    }
-    window.addEventListener('keydown', onKeyDown)
-    window.addEventListener('keyup', onKeyUp)
-    return () => {
-      window.removeEventListener('keydown', onKeyDown)
-      window.removeEventListener('keyup', onKeyUp)
-    }
-  }, [triggerKey, releaseKey])
-
-  // 360-degree drag to rotate keyboard
-  useEffect(() => {
-    const onMouseMove = (e) => {
-      if (!draggingRef.current) return
-      const dx = e.clientX - prevMouseRef.current.x
-      const dy = e.clientY - prevMouseRef.current.y
-      prevMouseRef.current = { x: e.clientX, y: e.clientY }
-      setRotation((r) => ({ x: r.x - dy * 0.45, z: r.z + dx * 0.45 }))
-    }
-    const onMouseUp = () => {
-      draggingRef.current = false
-    }
-    window.addEventListener('mousemove', onMouseMove)
-    window.addEventListener('mouseup', onMouseUp)
-    return () => {
-      window.removeEventListener('mousemove', onMouseMove)
-      window.removeEventListener('mouseup', onMouseUp)
-    }
-  }, [])
-
   return (
-    <section id="skills" className="relative py-24 md:py-32">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+    <section id="skills" className="py-24 sm:py-32 relative bg-transparent overflow-hidden px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto">
         {/* Header */}
-        <FadeInUp className="text-center mb-6">
-          <h2 className="section-title">Technical Skills</h2>
-          <p className="text-primary text-base sm:text-lg mt-3 font-medium">
-            (hint: press a key, hover, or drag to rotate 3D keyboard)
-          </p>
+        <FadeInUp className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-zinc-400">
+              Technology &amp; Expertise
+            </span>
+            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter text-zinc-100 leading-[1.08] mt-3 mb-4">
+              BEYOND THE CODE.
+            </h2>
+            <p className="text-zinc-400 text-sm sm:text-base max-w-2xl">
+              An evolving collection of technologies, tools, and frameworks I use to transform ideas into functional digital experiences.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-3">
+            <div className="bento-card rounded-xl px-4 py-2.5">
+              <span className="font-mono-tech text-xs text-zinc-100 font-bold">25+</span>
+              <span className="font-mono-tech text-[11px] text-zinc-400 ml-2">TECHNOLOGIES</span>
+            </div>
+            <div className="bento-card rounded-xl px-4 py-2.5">
+              <span className="font-mono-tech text-xs text-zinc-100 font-bold">06</span>
+              <span className="font-mono-tech text-[11px] text-zinc-400 ml-2">CORE DOMAINS</span>
+            </div>
+          </div>
         </FadeInUp>
 
-        {/* Active skill display */}
-        <div className="min-h-[60px] flex items-center justify-center mb-6">
-          <motion.div
-            key={activeSkill}
-            initial={{ scale: 0.85, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ type: 'spring', stiffness: 400, damping: 20 }}
-            className="font-heading text-3xl sm:text-4xl font-extrabold gradient-text text-center"
-          >
-            {activeSkill}
-          </motion.div>
-        </div>
-
-        {/* 3D Isometric Keyboard */}
-        <div
-          className="keyboard-stage"
-          onMouseDown={(e) => {
-            if (e.target.closest('.iso-key')) return
-            draggingRef.current = true
-            prevMouseRef.current = { x: e.clientX, y: e.clientY }
-          }}
-        >
-          <div
-            className="isometric-keyboard"
-            style={{
-              transform: `rotateX(${rotation.x}deg) rotateZ(${rotation.z}deg)`,
-            }}
-          >
-            {keyboardRows.map((row, rIdx) => (
-              <div key={rIdx} className="iso-row">
-                {row.map((item) => {
-                  const IconComp = item.lucide
-                  const isActive = activeKey === item.key
-                  return (
-                    <div
-                      key={item.key}
-                      className={`iso-key ${isActive ? 'active' : ''}`}
-                      style={{
-                        '--key-color': item.color,
-                        color: item.textDark ? '#0f172a' : '#ffffff',
-                      }}
-                      onMouseEnter={() => triggerKey(item)}
-                      onMouseDown={() => triggerKey(item)}
-                      onMouseUp={releaseKey}
-                      onMouseLeave={releaseKey}
-                      title={`${item.skill} (Key: ${item.key.toUpperCase()})`}
-                    >
-                      {item.devicon ? (
-                        <i className={item.devicon} style={{ fontSize: '2.5rem' }} />
-                      ) : IconComp ? (
-                        <IconComp size={36} />
-                      ) : (
-                        <Code2 size={36} />
-                      )}
-                      <span className="absolute bottom-1.5 right-2 text-[10px] opacity-60 uppercase font-mono">
-                        {item.key}
-                      </span>
-                    </div>
-                  )
-                })}
-              </div>
-            ))}
+        {/* Dual-Row Infinite Marquee */}
+        <div className="mb-14 space-y-2">
+          <div className="flex items-center justify-between mb-3">
+            <span className="font-mono-tech text-[11px] text-zinc-500 uppercase tracking-wider">
+              Continuous Stack Evolution
+            </span>
+            <span className="font-mono-tech text-[11px] text-zinc-500">HOVER TO PAUSE</span>
           </div>
+          <MarqueeRow items={rowOneSkills} direction="left" />
+          <MarqueeRow items={rowTwoSkills} direction="right" />
         </div>
 
-        {/* Toggle for categorized list view */}
-        <div className="text-center mt-8">
-          <button
-            onClick={() => setShowList((v) => !v)}
-            className="btn-ghost text-xs py-2 px-4 inline-flex items-center gap-2"
-          >
-            <Sparkles size={14} className="text-primary" />
-            {showList ? 'Hide Categorized Overview' : 'View Categorized Skill Overview'}
-          </button>
-        </div>
-
-        <AnimatePresence>
-          {showList && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              className="overflow-hidden mt-8"
-            >
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                {skillCategories.map((cat) => (
-                  <div key={cat.id} className="glass-card p-5">
-                    <h3
-                      className="font-heading font-semibold text-sm mb-3"
-                      style={{ color: cat.accentColor }}
-                    >
-                      {cat.label}
-                    </h3>
-                    <div className="flex flex-wrap gap-2">
-                      {cat.skills.map((s) => (
-                        <span key={s.name} className="tech-pill">
-                          {s.icon} {s.name}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                ))}
+        {/* Categorized Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {skillCategories.map((category, idx) => (
+            <FadeInUp key={category.id} delay={idx * 0.05}>
+              <div className="bento-card-hover rounded-2xl p-6 h-full">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-base font-bold text-zinc-100">{category.label}</h3>
+                  <span className="font-mono-tech text-[11px] text-zinc-500">
+                    0{category.skills.length}
+                  </span>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {category.skills.map((skill) => (
+                    <span key={skill.name} className="tech-pill">
+                      {skill.name}
+                    </span>
+                  ))}
+                </div>
               </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+            </FadeInUp>
+          ))}
+        </div>
       </div>
     </section>
   )

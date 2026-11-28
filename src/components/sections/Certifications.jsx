@@ -1,97 +1,58 @@
-import { motion } from 'framer-motion'
 import { ExternalLink, Award } from 'lucide-react'
-import { FadeInUp, StaggerContainer, StaggerItem } from '../ui/Motion'
+import { FadeInUp } from '../ui/Motion'
 import { certifications } from '../../data/certifications'
 
 export default function Certifications() {
   return (
-    <section id="certifications" className="relative py-24 md:py-32">
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/3 left-0 w-72 h-72 bg-primary/4 rounded-full blur-3xl" />
-      </div>
-
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
-        {/* Header */}
-        <FadeInUp className="mb-16">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-8 h-px bg-primary" />
-            <span className="text-primary text-sm font-medium tracking-widest uppercase">Certifications</span>
-          </div>
-          <h2 className="section-title">
-            Learning{' '}
-            <span className="gradient-text">Achievements.</span>
+    <section id="certifications" className="py-24 sm:py-32 relative px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto">
+        <FadeInUp className="mb-14">
+          <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-zinc-400">
+            Credentials
+          </span>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-zinc-100 leading-tight mt-3 mb-4">
+            Certifications &amp; Learning.
           </h2>
-          <p className="section-subtitle">
-            Certifications and credentials earned through continuous learning.
+          <p className="text-zinc-400 text-sm sm:text-base max-w-2xl">
+            Verified courses, technical certifications, and platform achievements.
           </p>
         </FadeInUp>
 
-        {/* Cert cards grid */}
-        <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" staggerDelay={0.08}>
-          {certifications.map((cert) => (
-            <StaggerItem key={cert.id}>
-              <motion.div
-                className="glass-card p-6 rounded-2xl group relative overflow-hidden h-full flex flex-col"
-                whileHover={{ y: -4, scale: 1.01 }}
-                transition={{ type: 'spring', stiffness: 300, damping: 25 }}
-              >
-                {/* Top glow line */}
-                <div
-                  className="absolute top-0 left-0 right-0 h-px"
-                  style={{
-                    background: `linear-gradient(to right, transparent, ${cert.accentColor}60, transparent)`,
-                  }}
-                />
-
-                {/* Issuer badge */}
-                <div className="flex items-center gap-3 mb-4">
-                  <div
-                    className="w-10 h-10 rounded-xl flex items-center justify-center font-heading font-bold text-sm shrink-0"
-                    style={{
-                      backgroundColor: `${cert.accentColor}15`,
-                      border: `1px solid ${cert.accentColor}30`,
-                      color: cert.accentColor,
-                    }}
-                  >
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {certifications.map((cert, idx) => (
+            <FadeInUp key={cert.id} delay={idx * 0.04}>
+              <div className="bento-card-hover rounded-2xl p-6 h-full flex flex-col">
+                <div className="flex items-center justify-between mb-4">
+                  <span className="font-mono-tech text-xs font-bold px-2.5 py-1 rounded-md bg-white/[0.06] border border-white/[0.08] text-zinc-200">
                     {cert.issuerLogo}
-                  </div>
-                  <div>
-                    <p className="text-muted text-xs">{cert.issuer}</p>
-                    {cert.date && (
-                      <p className="text-muted/60 text-xs">{cert.date}</p>
-                    )}
-                  </div>
+                  </span>
+                  <span className="font-mono-tech text-[11px] text-zinc-500">{cert.issuer}</span>
                 </div>
 
-                {/* Title */}
-                <h3 className="font-heading font-semibold text-white text-sm leading-snug mb-3 flex-grow">
+                <h3 className="text-base font-bold text-zinc-100 leading-snug mb-2 flex-1">
                   {cert.title}
                 </h3>
 
-                {/* Description */}
-                <p className="text-muted text-xs leading-relaxed mb-4">{cert.description}</p>
+                <p className="text-xs text-zinc-400 leading-relaxed mb-4">{cert.description}</p>
 
-                {/* Credential link */}
                 {cert.credentialUrl ? (
                   <a
                     href={cert.credentialUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-auto inline-flex items-center gap-1.5 text-xs text-primary hover:underline"
+                    className="inline-flex items-center gap-1.5 font-mono-tech text-xs text-zinc-200 hover:text-white mt-auto"
                   >
-                    <ExternalLink size={12} />
-                    View Credential
+                    <ExternalLink size={12} /> View Credential
                   </a>
                 ) : (
-                  <div className="mt-auto flex items-center gap-1.5 text-xs text-muted/40">
-                    <Award size={12} />
-                    <span>Credential URL to be added</span>
+                  <div className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] text-zinc-600 mt-auto">
+                    <Award size={12} /> Verified Achievement
                   </div>
                 )}
-              </motion.div>
-            </StaggerItem>
+              </div>
+            </FadeInUp>
           ))}
-        </StaggerContainer>
+        </div>
       </div>
     </section>
   )

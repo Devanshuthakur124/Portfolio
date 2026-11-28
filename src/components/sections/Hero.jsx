@@ -1,212 +1,269 @@
-import { useRef, useState, useEffect } from 'react'
-import { motion } from 'framer-motion'
-import { FileText, Mail, Sparkles, ArrowDown } from 'lucide-react'
-import { FaGithub, FaLinkedin } from 'react-icons/fa'
+import { useState, useEffect } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { ArrowRight, Terminal, ExternalLink } from 'lucide-react'
 import { personalInfo } from '../../data/personalInfo'
+import { projects } from '../../data/projects'
 
-function HoloCard() {
-  const cardRef = useRef(null)
-  const innerRef = useRef(null)
+const greetings = ['Hello', 'नमस्ते', 'Sat Sri Akal', 'Hey']
 
-  const handleMouseMove = (e) => {
-    const card = cardRef.current
-    const inner = innerRef.current
-    if (!card || !inner) return
+const keyRows = [
+  ['esc', 'F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F8', 'F9', 'F10', 'F11', 'F12'],
+  ['`', '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '=', 'del'],
+  ['tab', 'Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P', '[', ']', '\\'],
+  ['caps', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', ';', "'", 'return'],
+  ['shift', 'Z', 'X', 'C', 'V', 'B', 'N', 'M', ',', '.', '/', 'shift'],
+]
 
-    const rect = card.getBoundingClientRect()
-    const pctX = (e.clientX - rect.left) / rect.width - 0.5
-    const pctY = (e.clientY - rect.top) / rect.height - 0.5
+export default function Hero() {
+  const [greetIdx, setGreetIdx] = useState(0)
+  const [activeBuild, setActiveBuild] = useState(0)
+  const [pressedKey, setPressedKey] = useState(null)
 
-    const rotateY = pctX * 24
-    const rotateX = -pctY * 24
-    const glareX = (pctX + 0.5) * 100
-    const glareY = (pctY + 0.5) * 100
+  useEffect(() => {
+    const t = setInterval(() => setGreetIdx((i) => (i + 1) % greetings.length), 2400)
+    return () => clearInterval(t)
+  }, [])
 
-    inner.style.setProperty('--glare-x', `${glareX.toFixed(1)}%`)
-    inner.style.setProperty('--glare-y', `${glareY.toFixed(1)}%`)
-    inner.style.setProperty('--glare-opacity', '0.85')
-    inner.style.transform = `perspective(1400px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`
-  }
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return
+      setPressedKey(e.key.toUpperCase())
+      if (['1', '2', '3', '4'].includes(e.key)) {
+        setActiveBuild(Number(e.key) - 1)
+      }
+    }
+    const onKeyUp = () => setPressedKey(null)
+    window.addEventListener('keydown', onKeyDown)
+    window.addEventListener('keyup', onKeyUp)
+    return () => {
+      window.removeEventListener('keydown', onKeyDown)
+      window.removeEventListener('keyup', onKeyUp)
+    }
+  }, [])
 
-  const handleMouseLeave = () => {
-    const inner = innerRef.current
-    if (!inner) return
-    inner.style.setProperty('--glare-opacity', '0')
-    inner.style.transform = 'perspective(1400px) rotateX(0deg) rotateY(0deg)'
-  }
+  const currentProject = projects[activeBuild] || projects[0]
 
   return (
-    <motion.div
-      className="holo-card-stage"
-      initial={{ opacity: 0, y: 40, scale: 0.94 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ duration: 0.8, delay: 0.3, ease: 'easeOut' }}
+    <section
+      id="home"
+      className="relative min-h-[100dvh] overflow-x-clip pt-28 lg:pt-32 pb-16 px-4 sm:px-6 lg:px-8 flex items-center"
     >
-      <div
-        ref={cardRef}
-        className="holo-card"
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-      >
-        <div className="holo-ambient-glow" />
-
-        <div ref={innerRef} className="holo-card-inner">
-          <div className="holo-border-rim" />
-
-          {/* Card Visual Viewport */}
-          <div className="holo-viewport flex flex-col items-center justify-center bg-[#0b0f19]">
-            <img
-              src={personalInfo.profileImage}
-              alt={personalInfo.name}
-              className="absolute inset-0 w-full h-full object-cover object-center"
-            />
-            <div className="holo-vignette" />
-            <div className="relative z-10 mt-auto w-full p-5 pb-14 text-left">
-              <p className="font-heading font-bold text-white text-xl tracking-tight drop-shadow-md">
-                {personalInfo.name}
-              </p>
-              <p className="text-xs text-cyan-300 tracking-widest uppercase mt-0.5">
-                B.Tech CSE · 2023–2027
-              </p>
-            </div>
-          </div>
-
-          <div className="holo-glare" />
-          <div className="holo-foil-shimmer" />
-
-          {/* Floating 3D Badges */}
-          <div className="holo-badge badge-top">
+      <div className="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        {/* Left Column: Intro */}
+        <div className="lg:col-span-6 space-y-6">
+          {/* Status Badge */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08]"
+          >
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
             </span>
-            <span>Open to Internships</span>
+            <span className="font-mono-tech text-xs text-zinc-300">Available for Work</span>
+          </motion.div>
+
+          {/* Rotating Greeting */}
+          <div className="h-6 overflow-hidden">
+            <AnimatePresence mode="wait">
+              <motion.p
+                key={greetings[greetIdx]}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.3 }}
+                className="font-mono-tech text-sm text-zinc-400"
+              >
+                {greetings[greetIdx]}, I am
+              </motion.p>
+            </AnimatePresence>
           </div>
 
-          <div className="holo-badge badge-bottom">
-            <Sparkles size={14} className="text-cyan-400" />
-            <span>AI/ML &amp; Full-Stack Dev</span>
-          </div>
-        </div>
-      </div>
-    </motion.div>
-  )
-}
-
-export default function Hero() {
-  const [titleIdx, setTitleIdx] = useState(0)
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setTitleIdx((i) => (i + 1) % personalInfo.titles.length)
-    }, 2800)
-    return () => clearInterval(interval)
-  }, [])
-
-  return (
-    <section
-      id="hero"
-      className="relative min-h-screen flex items-center justify-center pt-28 pb-16 px-4 sm:px-6"
-    >
-      <div className="max-w-6xl w-full mx-auto flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16">
-        {/* Left: Content */}
-        <div className="flex-1 max-w-2xl text-center lg:text-left">
-          <motion.p
-            className="text-xs sm:text-sm uppercase tracking-[0.2em] text-primary font-semibold mb-4"
+          {/* Main Name Heading */}
+          <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
+            className="text-4xl sm:text-5xl lg:text-6xl 2xl:text-7xl font-extrabold tracking-tight text-zinc-100 leading-[1.06]"
           >
-            🚀 {personalInfo.titles[titleIdx]} | Building Real-World Projects | Open to Internships
-          </motion.p>
-
-          <motion.h1
-            className="font-heading text-5xl sm:text-6xl lg:text-7xl font-extrabold text-white leading-[1.08] tracking-tight mb-4"
-            initial={{ opacity: 0, y: 28 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-          >
-            <span className="gradient-text">Devanshu Thakur</span>
+            {personalInfo.name}
           </motion.h1>
 
           <motion.p
-            className="italic text-muted text-base sm:text-lg mb-4"
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.35 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="text-lg sm:text-xl font-semibold text-zinc-300"
           >
-            "{personalInfo.tagline}"
+            AI/ML Enthusiast &amp; Full-Stack Developer
           </motion.p>
 
           <motion.p
-            className="text-muted text-base sm:text-lg leading-relaxed mb-8 max-w-xl mx-auto lg:mx-0"
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.45 }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="text-sm sm:text-base text-zinc-400 leading-relaxed max-w-xl"
           >
-            {personalInfo.description}
+            I am a Computer Science Engineering student at Amritsar College of Engineering &amp; Technology, India. I engineer intelligent AI applications, scalable backend APIs, and clean, production-ready web experiences.
           </motion.p>
 
-          {/* CTA Buttons — matching reference */}
+          {/* Action Buttons */}
           <motion.div
-            className="flex flex-wrap items-center justify-center lg:justify-start gap-3"
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.55 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+            className="flex flex-wrap items-center gap-3 pt-2"
           >
             <button
               onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
-              className="btn-primary flex items-center gap-2 text-sm py-3 px-5"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-zinc-100 text-zinc-950 hover:bg-white transition-all shadow-[0_0_25px_rgba(255,255,255,0.12)]"
             >
-              <FileText size={16} /> Explore My Work
+              Explore Projects
+              <ArrowRight size={16} />
             </button>
-
-            <a
-              href={personalInfo.social.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-ghost flex items-center gap-2 text-sm py-3 px-5"
-            >
-              <FaGithub size={16} /> GitHub
-            </a>
-
-            <a
-              href={personalInfo.social.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-ghost flex items-center gap-2 text-sm py-3 px-5 border-[#0A66C2]/40 hover:border-[#0A66C2]"
-            >
-              <FaLinkedin size={16} className="text-[#0A66C2]" /> LinkedIn
-            </a>
 
             <button
               onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-              className="btn-ghost flex items-center gap-2 text-sm py-3 px-5"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-white/[0.04] border border-white/[0.1] text-zinc-200 hover:bg-white/[0.08] hover:border-white/20 transition-all"
             >
-              <Mail size={16} /> Contact Me
+              Let's connect
             </button>
           </motion.div>
         </div>
 
-        {/* Right: 3D Holographic Parallax Card */}
-        <HoloCard />
-      </div>
-
-      {/* Scroll indicator */}
-      <motion.div
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 hidden sm:flex flex-col items-center gap-1 text-muted/60"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.2 }}
-      >
-        <span className="text-[10px] tracking-widest uppercase">Scroll</span>
+        {/* Right Column: Interactive Workstation (rishimistry.in inspired) */}
         <motion.div
-          animate={{ y: [0, 6, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.25 }}
+          className="lg:col-span-6"
         >
-          <ArrowDown size={15} />
+          <div className="bento-card rounded-2xl p-4 sm:p-5">
+            {/* Workstation Header */}
+            <div className="flex items-center justify-between mb-3 pb-3 border-b border-white/[0.07]">
+              <div className="flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
+                <span className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
+                <span className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
+                <span className="ml-2 font-mono-tech text-[11px] text-zinc-400">
+                  Interactive Workstation.
+                </span>
+              </div>
+              <span className="font-mono-tech text-[10px] text-zinc-500">
+                PRESS 1–4 TO SWITCH
+              </span>
+            </div>
+
+            {/* Laptop Screen: Live Project Preview */}
+            <div className="rounded-xl overflow-hidden border border-white/[0.08] bg-[#09090b] mb-4">
+              <div className="relative h-48 sm:h-56 overflow-hidden">
+                <img
+                  src={currentProject.image}
+                  alt={currentProject.title}
+                  className="w-full h-full object-cover transition-all duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#09090b] via-[#09090b]/40 to-transparent" />
+                <div className="absolute bottom-3 left-4 right-4 flex items-end justify-between">
+                  <div>
+                    <span className="font-mono-tech text-[10px] text-emerald-400 uppercase tracking-wider">
+                      {currentProject.number} // {currentProject.tags[0]}
+                    </span>
+                    <h3 className="text-lg font-bold text-white">{currentProject.title}</h3>
+                  </div>
+                  <button
+                    onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
+                    className="inline-flex items-center gap-1 text-xs font-mono-tech text-zinc-200 bg-white/10 hover:bg-white/20 px-2.5 py-1 rounded-md backdrop-blur-md transition-colors"
+                  >
+                    Inspect <ExternalLink size={11} />
+                  </button>
+                </div>
+              </div>
+
+              {/* Mini Terminal Strip */}
+              <div className="px-3.5 py-2.5 bg-[#0d0d11] border-t border-white/[0.06] flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 font-mono-tech text-[11px] text-zinc-400 truncate">
+                  <Terminal size={12} className="text-emerald-400 shrink-0" />
+                  <span className="truncate">
+                    stack: {currentProject.tech.slice(0, 4).join(' · ')}
+                  </span>
+                </div>
+                <div className="flex gap-1 shrink-0">
+                  {projects.map((p, idx) => (
+                    <button
+                      key={p.id}
+                      onClick={() => setActiveBuild(idx)}
+                      className={`w-6 h-5 rounded font-mono-tech text-[10px] transition-colors ${
+                        activeBuild === idx
+                          ? 'bg-zinc-100 text-zinc-950 font-bold'
+                          : 'bg-white/[0.05] text-zinc-400 hover:bg-white/10'
+                      }`}
+                    >
+                      0{idx + 1}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Interactive MacBook Keyboard Deck */}
+            <div className="rounded-xl bg-[#111115] border border-white/[0.06] p-2.5 space-y-1 select-none">
+              {keyRows.map((row, rIdx) => (
+                <div key={rIdx} className="flex gap-1 justify-center">
+                  {row.map((k, kIdx) => {
+                    const isProjectKey = ['1', '2', '3', '4'].includes(k)
+                    const isPressed = pressedKey === k.toUpperCase() || (isProjectKey && activeBuild === Number(k) - 1)
+                    const isWide = ['del', 'tab', 'caps', 'return', 'shift'].includes(k)
+                    return (
+                      <button
+                        key={`${rIdx}-${kIdx}`}
+                        type="button"
+                        onClick={() => {
+                          if (isProjectKey) setActiveBuild(Number(k) - 1)
+                          setPressedKey(k.toUpperCase())
+                          setTimeout(() => setPressedKey(null), 160)
+                        }}
+                        className={`h-6 sm:h-7 ${
+                          isWide ? 'px-2 text-[8px]' : 'flex-1 text-[9px]'
+                        } rounded-[5px] font-mono-tech flex items-center justify-center border transition-all ${
+                          isPressed
+                            ? 'bg-zinc-100 text-zinc-950 border-white translate-y-[1px]'
+                            : isProjectKey
+                            ? 'bg-white/[0.08] text-zinc-200 border-white/[0.14] hover:bg-white/[0.15]'
+                            : 'bg-[#18181d] text-zinc-500 border-white/[0.05] hover:text-zinc-300'
+                        }`}
+                      >
+                        {k}
+                      </button>
+                    )
+                  })}
+                </div>
+              ))}
+              {/* Spacebar row */}
+              <div className="flex gap-1 justify-center pt-0.5">
+                {['fn', 'ctrl', 'opt', 'cmd'].map((k) => (
+                  <div
+                    key={k}
+                    className="h-6 px-2 rounded-[5px] bg-[#18181d] border border-white/[0.05] text-zinc-500 font-mono-tech text-[8px] flex items-center justify-center"
+                  >
+                    {k}
+                  </div>
+                ))}
+                <div className="h-6 flex-1 max-w-[180px] rounded-[5px] bg-[#18181d] border border-white/[0.05]" />
+                {['cmd', 'opt'].map((k, i) => (
+                  <div
+                    key={`${k}-${i}`}
+                    className="h-6 px-2 rounded-[5px] bg-[#18181d] border border-white/[0.05] text-zinc-500 font-mono-tech text-[8px] flex items-center justify-center"
+                  >
+                    {k}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
         </motion.div>
-      </motion.div>
+      </div>
     </section>
   )
 }

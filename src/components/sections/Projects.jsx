@@ -1,20 +1,11 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ExternalLink, ArrowUpRight, ChevronDown, ChevronUp } from 'lucide-react'
+import { ExternalLink, ArrowUpRight, X } from 'lucide-react'
 import { FaGithub } from 'react-icons/fa'
 import { FadeInUp } from '../ui/Motion'
 import { projects } from '../../data/projects'
 
-const colorMap = {
-  blue: { bg: 'from-blue-500/15 to-violet-500/15', border: 'border-blue-500/20', badge: 'bg-blue-500/15 text-blue-300' },
-  violet: { bg: 'from-violet-500/15 to-purple-500/15', border: 'border-violet-500/20', badge: 'bg-violet-500/15 text-violet-300' },
-  emerald: { bg: 'from-emerald-500/15 to-teal-500/15', border: 'border-emerald-500/20', badge: 'bg-emerald-500/15 text-emerald-300' },
-  orange: { bg: 'from-orange-500/15 to-amber-500/15', border: 'border-orange-500/20', badge: 'bg-orange-500/15 text-orange-300' },
-}
-
 function ProjectModal({ project, onClose }) {
-  const colors = colorMap[project.color] || colorMap.blue
-
   return (
     <motion.div
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
@@ -22,84 +13,84 @@ function ProjectModal({ project, onClose }) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
     >
+      <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={onClose} />
       <motion.div
-        className="absolute inset-0 bg-bg/80 backdrop-blur-sm"
-        onClick={onClose}
-      />
-      <motion.div
-        className="relative z-10 glass-card max-w-2xl w-full max-h-[90vh] overflow-y-auto rounded-2xl p-8"
-        initial={{ scale: 0.9, opacity: 0, y: 20 }}
+        className="relative z-10 bento-card max-w-2xl w-full max-h-[90vh] overflow-y-auto rounded-2xl p-6 sm:p-8"
+        initial={{ scale: 0.94, opacity: 0, y: 16 }}
         animate={{ scale: 1, opacity: 1, y: 0 }}
-        exit={{ scale: 0.9, opacity: 0, y: 20 }}
-        transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+        exit={{ scale: 0.94, opacity: 0, y: 16 }}
       >
-        {/* Modal header */}
-        <div className="flex items-start justify-between mb-6">
+        <div className="flex items-start justify-between mb-5">
           <div>
-            <span className={`text-xs px-2 py-1 rounded-md ${colors.badge} font-medium`}>
-              {project.number}
+            <span className="font-mono-tech text-xs text-zinc-400">
+              {project.number} / 0{projects.length} · {project.category}
             </span>
-            <h3 className="font-heading text-2xl font-bold text-white mt-2">{project.title}</h3>
-            <p className="text-muted text-sm mt-1">{project.category}</p>
+            <h3 className="text-2xl font-extrabold text-zinc-100 mt-1">{project.title}</h3>
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-lg glass-card flex items-center justify-center text-muted hover:text-white transition-colors"
+            className="p-2 rounded-lg bg-white/[0.05] text-zinc-400 hover:text-white transition-colors"
+            aria-label="Close modal"
           >
-            ×
+            <X size={16} />
           </button>
         </div>
 
-        {/* Visual preview */}
-        <div className={`w-full h-52 rounded-xl bg-gradient-to-br ${colors.bg} border ${colors.border} relative overflow-hidden flex items-center justify-center mb-6`}>
-          {project.image ? (
+        {project.image && (
+          <div className="w-full h-56 rounded-xl overflow-hidden border border-white/[0.08] mb-6">
             <img src={project.image} alt={project.title} className="w-full h-full object-cover" />
-          ) : (
-            <span className="font-heading text-6xl font-bold text-white/5">{project.number}</span>
-          )}
-        </div>
+          </div>
+        )}
 
-        {/* Long description */}
-        <p className="text-muted text-sm leading-relaxed mb-6">{project.longDescription}</p>
+        <p className="text-zinc-300 text-sm leading-relaxed mb-6">{project.longDescription}</p>
 
-        {/* Features */}
         <div className="mb-6">
-          <h4 className="font-heading font-semibold text-white text-sm mb-3">Key Features</h4>
+          <h4 className="font-mono-tech text-xs uppercase text-zinc-400 mb-3">Key Features</h4>
           <ul className="space-y-2">
             {project.features.map((f, i) => (
-              <li key={i} className="flex items-start gap-2 text-muted text-sm">
-                <span className="text-primary mt-0.5 shrink-0">→</span>
+              <li key={i} className="flex items-start gap-2 text-zinc-300 text-sm">
+                <span className="text-zinc-500 mt-0.5">✦</span>
                 {f}
               </li>
             ))}
           </ul>
         </div>
 
-        {/* Tech stack */}
         <div className="mb-6">
-          <h4 className="font-heading font-semibold text-white text-sm mb-3">Tech Stack</h4>
-          <div className="flex flex-wrap gap-2">
-            {project.tech.map(t => (
-              <span key={t} className="tech-pill">{t}</span>
+          <h4 className="font-mono-tech text-xs uppercase text-zinc-400 mb-3">Tech Stack</h4>
+          <div className="flex flex-wrap gap-1.5">
+            {project.tech.map((t) => (
+              <span key={t} className="tech-pill">
+                {t}
+              </span>
             ))}
           </div>
         </div>
 
-        {/* Links */}
-        <div className="flex gap-3 pt-4 border-t border-white/5">
+        <div className="flex flex-wrap gap-3 pt-4 border-t border-white/[0.07]">
           {project.github ? (
-            <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn-ghost flex items-center gap-2 text-sm py-2">
-              <FaGithub size={15} /> GitHub
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium bg-white/[0.06] border border-white/[0.1] text-zinc-100 hover:bg-white/[0.12] transition-colors"
+            >
+              <FaGithub size={15} /> View Source
             </a>
           ) : (
-            <span className="btn-ghost text-sm py-2 opacity-40 cursor-not-allowed">GitHub — Link coming soon</span>
+            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm text-zinc-500 border border-white/[0.06] cursor-not-allowed">
+              <FaGithub size={15} /> Source coming soon
+            </span>
           )}
-          {project.demo ? (
-            <a href={project.demo} target="_blank" rel="noopener noreferrer" className="btn-primary flex items-center gap-2 text-sm py-2">
+          {project.demo && (
+            <a
+              href={project.demo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-zinc-100 text-zinc-950 hover:bg-white transition-colors"
+            >
               <ExternalLink size={15} /> Live Demo
             </a>
-          ) : (
-            <span className="btn-primary text-sm py-2 opacity-40 cursor-not-allowed">Demo — Coming soon</span>
           )}
         </div>
       </motion.div>
@@ -107,179 +98,196 @@ function ProjectModal({ project, onClose }) {
   )
 }
 
-function ProjectCard({ project, featured = false }) {
-  const [hovered, setHovered] = useState(false)
-  const [modalOpen, setModalOpen] = useState(false)
-  const colors = colorMap[project.color] || colorMap.blue
-
-  return (
-    <>
-      <motion.div
-        className={`glass-card rounded-2xl overflow-hidden border ${colors.border} group cursor-pointer relative`}
-        onHoverStart={() => setHovered(true)}
-        onHoverEnd={() => setHovered(false)}
-        whileHover={{ y: -6 }}
-        transition={{ type: 'spring', stiffness: 300, damping: 25 }}
-        onClick={() => setModalOpen(true)}
-      >
-        {/* Visual preview area */}
-        <div className={`w-full ${featured ? 'h-56' : 'h-48'} bg-gradient-to-br ${colors.bg} relative overflow-hidden flex items-center justify-center`}>
-          {project.image ? (
-            <img
-              src={project.image}
-              alt={project.title}
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
-          ) : (
-            <span className="font-heading text-7xl font-bold text-white/5">{project.number}</span>
-          )}
-          <div
-            className="absolute inset-0 bg-gradient-to-t from-[#08090D]/80 via-transparent to-black/20"
-          />
-          <motion.div
-            className="absolute inset-0 bg-white/3"
-            animate={{ opacity: hovered ? 1 : 0 }}
-            transition={{ duration: 0.2 }}
-          />
-
-          {/* Category badge */}
-          <div className="absolute top-4 left-4">
-            <span className={`text-xs px-2 py-1 rounded-md ${colors.badge} font-medium backdrop-blur-sm`}>
-              {project.tags[0]}
-            </span>
-          </div>
-
-          {/* Number */}
-          <div className="absolute top-4 right-4">
-            <span className="font-heading font-bold text-white/20 text-sm">{project.number}</span>
-          </div>
-        </div>
-
-        {/* Content */}
-        <div className="p-6">
-          <div className="flex items-start justify-between mb-3">
-            <h3 className="font-heading text-xl font-bold text-white group-hover:text-primary transition-colors">
-              {project.title}
-            </h3>
-            <motion.div
-              animate={{ rotate: hovered ? 45 : 0 }}
-              transition={{ duration: 0.2 }}
-            >
-              <ArrowUpRight size={18} className="text-muted group-hover:text-primary transition-colors" />
-            </motion.div>
-          </div>
-
-          <p className="text-muted text-xs mb-4 leading-relaxed line-clamp-3">{project.description}</p>
-
-          <div className="flex flex-wrap gap-1.5 mb-4">
-            {project.tech.slice(0, 4).map(t => (
-              <span key={t} className="tech-pill">{t}</span>
-            ))}
-            {project.tech.length > 4 && (
-              <span className="tech-pill">+{project.tech.length - 4}</span>
-            )}
-          </div>
-
-          <div className="flex items-center justify-between pt-4 border-t border-white/5">
-            <div className="flex gap-3">
-              {project.github ? (
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={e => e.stopPropagation()}
-                  className="text-muted hover:text-white transition-colors"
-                  title="GitHub Repository"
-                >
-                  <FaGithub size={16} />
-                </a>
-              ) : (
-                <span className="text-muted/30 text-xs" title="GitHub link coming soon"><FaGithub size={16} /></span>
-              )}
-              {project.demo ? (
-                <a
-                  href={project.demo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={e => e.stopPropagation()}
-                  className="text-muted hover:text-white transition-colors"
-                  title="Live Demo"
-                >
-                  <ExternalLink size={16} />
-                </a>
-              ) : null}
-            </div>
-            <button
-              className="text-xs text-primary hover:underline"
-              onClick={(e) => { e.stopPropagation(); setModalOpen(true) }}
-            >
-              View Details →
-            </button>
-          </div>
-        </div>
-      </motion.div>
-
-      <AnimatePresence>
-        {modalOpen && (
-          <ProjectModal project={project} onClose={() => setModalOpen(false)} />
-        )}
-      </AnimatePresence>
-    </>
-  )
-}
-
 export default function Projects() {
-  const featured = projects.filter(p => p.featured)
-  const others = projects.filter(p => !p.featured)
+  const [activeIdx, setActiveIdx] = useState(0)
+  const [modalProject, setModalProject] = useState(null)
+
+  const current = projects[activeIdx] || projects[0]
 
   return (
-    <section id="projects" className="relative py-24 md:py-32">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+    <section id="projects" className="py-24 sm:py-32 relative w-full bg-transparent overflow-hidden px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto">
         {/* Header */}
-        <FadeInUp className="mb-16">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-8 h-px bg-primary" />
-            <span className="text-primary text-sm font-medium tracking-widest uppercase">Projects</span>
+        <FadeInUp className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-zinc-400">
+              Selected Work
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-zinc-100 leading-[1.1] mt-3 mb-3">
+              Things I've Built.
+            </h2>
+            <p className="text-zinc-400 text-sm sm:text-base max-w-2xl">
+              A curated showcase of AI platforms, backend engines, full-stack cloud systems, and machine learning models.
+            </p>
           </div>
-          <h2 className="section-title">
-            Featured{' '}
-            <span className="gradient-text">Work.</span>
-          </h2>
-          <p className="section-subtitle">
-            Real projects built with modern technology. Click any card to explore details.
-          </p>
+
+          <div className="font-mono-tech text-xs text-zinc-400 border border-white/[0.08] bg-white/[0.03] px-3.5 py-2 rounded-xl self-start md:self-auto">
+            <span className="text-zinc-100 font-semibold">0{projects.length}</span> / 0{projects.length} PRODUCTION BUILDS
+          </div>
         </FadeInUp>
 
-        {/* Featured projects — large 2-col */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-          {featured.map((project, i) => (
-            <motion.div
-              key={project.id}
-              initial={{ opacity: 0, y: 32 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ delay: i * 0.15, duration: 0.6 }}
-            >
-              <ProjectCard project={project} featured />
-            </motion.div>
-          ))}
+        {/* Project Selector Tabs (matching rishimistry.in) */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
+          {projects.map((p, idx) => {
+            const isActive = idx === activeIdx
+            return (
+              <button
+                key={p.id}
+                onClick={() => setActiveIdx(idx)}
+                className={`text-left p-3.5 rounded-xl border transition-all ${
+                  isActive
+                    ? 'bg-zinc-100 text-zinc-950 border-white shadow-[0_0_24px_rgba(255,255,255,0.12)]'
+                    : 'bento-card text-zinc-400 hover:text-zinc-100 hover:border-white/20'
+                }`}
+              >
+                <span className={`font-mono-tech text-[11px] block ${isActive ? 'text-zinc-600' : 'text-zinc-500'}`}>
+                  {p.number}
+                </span>
+                <span className="font-bold text-sm truncate block mt-0.5">{p.title}</span>
+              </button>
+            )
+          })}
         </div>
 
-        {/* Other projects — 2-col smaller */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {others.map((project, i) => (
-            <motion.div
-              key={project.id}
-              initial={{ opacity: 0, y: 32 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ delay: i * 0.12, duration: 0.6 }}
-            >
-              <ProjectCard project={project} />
-            </motion.div>
-          ))}
-        </div>
+        {/* Active Project Showcase Card */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={current.id}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -14 }}
+            transition={{ duration: 0.3 }}
+            className="bento-card rounded-2xl overflow-hidden"
+          >
+            <div className="grid grid-cols-1 lg:grid-cols-12">
+              {/* Left: Project Info */}
+              <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="font-mono-tech text-xs text-zinc-400">
+                      {current.number} / 0{projects.length}
+                    </span>
+                    {current.featured && (
+                      <span className="font-mono-tech text-[10px] uppercase px-2.5 py-0.5 rounded-full bg-white/[0.07] border border-white/[0.1] text-zinc-200">
+                        Featured Project
+                      </span>
+                    )}
+                  </div>
+
+                  <p className="font-mono-tech text-xs text-zinc-400 mb-2">{current.category}</p>
+                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-zinc-100 mb-4">
+                    {current.title}
+                  </h3>
+
+                  <p className="text-zinc-400 text-sm sm:text-base leading-relaxed mb-6">
+                    {current.description}
+                  </p>
+
+                  {/* Top 3 features */}
+                  <div className="space-y-2 mb-6">
+                    {current.features.slice(0, 3).map((feat, i) => (
+                      <div key={i} className="flex items-start gap-2 text-xs sm:text-sm text-zinc-300">
+                        <span className="text-zinc-500">✦</span>
+                        <span>{feat}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Stack */}
+                  <div className="flex flex-wrap gap-1.5 mb-6">
+                    {current.tech.map((t) => (
+                      <span key={t} className="tech-pill">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Actions */}
+                <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-white/[0.07]">
+                  <button
+                    onClick={() => setModalProject(current)}
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-zinc-100 text-zinc-950 hover:bg-white transition-colors"
+                  >
+                    View Details <ArrowUpRight size={15} />
+                  </button>
+
+                  {current.github ? (
+                    <a
+                      href={current.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-white/[0.05] border border-white/[0.1] text-zinc-200 hover:bg-white/[0.1] transition-colors"
+                    >
+                      <FaGithub size={15} /> GitHub
+                    </a>
+                  ) : null}
+
+                  {current.demo ? (
+                    <a
+                      href={current.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-white/[0.05] border border-white/[0.1] text-zinc-200 hover:bg-white/[0.1] transition-colors"
+                    >
+                      <ExternalLink size={15} /> Live Site
+                    </a>
+                  ) : null}
+                </div>
+              </div>
+
+              {/* Right: Framed Browser Preview */}
+              <div className="lg:col-span-6 p-4 sm:p-6 bg-[#0b0b0f] border-t lg:border-t-0 lg:border-l border-white/[0.07] flex flex-col justify-between">
+                <div className="rounded-xl overflow-hidden border border-white/[0.08] bg-[#09090b] flex-1 flex flex-col">
+                  {/* Browser Chrome */}
+                  <div className="px-3.5 py-2.5 bg-[#121217] border-b border-white/[0.06] flex items-center justify-between">
+                    <div className="flex items-center gap-1.5">
+                      <span className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
+                    </div>
+                    <span className="font-mono-tech text-[11px] text-zinc-500">
+                      {current.id}.devanshu.dev
+                    </span>
+                    <span className="font-mono-tech text-[10px] text-emerald-400">
+                      Live Preview
+                    </span>
+                  </div>
+
+                  {/* Image */}
+                  <div
+                    className="relative flex-1 min-h-[240px] sm:min-h-[300px] overflow-hidden cursor-pointer group"
+                    onClick={() => setModalProject(current)}
+                  >
+                    <img
+                      src={current.image}
+                      alt={current.title}
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#09090b]/60 via-transparent to-transparent" />
+                  </div>
+                </div>
+
+                {/* Deployed Architecture Footer */}
+                <div className="mt-4 pt-3 border-t border-white/[0.06]">
+                  <span className="font-mono-tech text-[10px] uppercase tracking-wider text-zinc-500 block mb-1">
+                    DEPLOYED ARCHITECTURE
+                  </span>
+                  <p className="font-mono-tech text-xs text-zinc-300 truncate">
+                    {current.tech.join(' · ')}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </AnimatePresence>
       </div>
+
+      <AnimatePresence>
+        {modalProject && (
+          <ProjectModal project={modalProject} onClose={() => setModalProject(null)} />
+        )}
+      </AnimatePresence>
     </section>
   )
 }

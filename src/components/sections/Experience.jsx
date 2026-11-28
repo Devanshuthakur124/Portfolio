@@ -1,5 +1,4 @@
-import { motion } from 'framer-motion'
-import { Briefcase, BookOpen, Code, Lightbulb } from 'lucide-react'
+import { BookOpen, Code, Lightbulb } from 'lucide-react'
 import { FadeInUp } from '../ui/Motion'
 
 const experienceCategories = [
@@ -7,63 +6,22 @@ const experienceCategories = [
     id: 'training',
     icon: BookOpen,
     label: 'Online Training',
-    color: '#7295FF',
     items: [
       {
         title: 'Web Development with React.js',
         organization: 'Netmax Technologies',
         type: 'Training Program',
-        description: 'Completed structured training in React.js-based web development covering components, state management, hooks, and building production-ready interfaces.',
+        description:
+          'Completed structured training in React.js web development covering components, state management, hooks, and modern frontend interfaces.',
         tags: ['React.js', 'JavaScript', 'Web Development'],
-        period: '', // Add dates if available
       },
       {
         title: 'AI Creators Program',
         organization: 'MITS Academy',
         type: 'Training Program',
-        description: 'Participated in an AI-focused training program covering machine learning concepts, AI application development, and practical AI creation skills.',
+        description:
+          'Participated in an AI-focused training program covering machine learning concepts, model workflows, and practical AI application development.',
         tags: ['Artificial Intelligence', 'Machine Learning', 'AI Applications'],
-        period: '',
-      },
-    ],
-  },
-  {
-    id: 'projects',
-    icon: Code,
-    label: 'Project Experience',
-    color: '#A78BFA',
-    items: [
-      {
-        title: 'ClearSpeak — Accessibility Platform',
-        organization: 'Independent Project',
-        type: 'Full-Stack Project',
-        description: 'Built a bidirectional Indian Sign Language platform using computer vision, real-time gesture recognition, and Groq LLaMA-3 integration. Browser-based, no hardware required.',
-        tags: ['Python', 'Computer Vision', 'Groq AI', 'JavaScript'],
-        period: '2025',
-      },
-      {
-        title: 'API Engine — Backend Automation',
-        organization: 'Independent Project',
-        type: 'Backend Project',
-        description: 'Developed a proof-of-concept Django REST Framework application that navigates and analyzes public websites and serves extracted content as dynamic API endpoints.',
-        tags: ['Django REST', 'Python', 'API Development'],
-        period: '2025',
-      },
-      {
-        title: 'Dropix — Cloud Storage Platform',
-        organization: 'Independent Project',
-        type: 'Full-Stack Project',
-        description: 'Designed and developed a full-stack microservices-based cloud storage system featuring secure file management, analytics, and shareable file links.',
-        tags: ['React.js', 'Node.js', 'FastAPI', 'SQL'],
-        period: '2025',
-      },
-      {
-        title: 'Movie Rating Prediction',
-        organization: 'Academic Project',
-        type: 'ML Project',
-        description: 'Analyzed MovieLens dataset (100K+ ratings) and built a Random Forest Regressor to predict ratings on a 0.5–5.0 scale, with feature attribution and model evaluation.',
-        tags: ['Python', 'scikit-learn', 'Data Science'],
-        period: '2024',
       },
     ],
   },
@@ -71,23 +29,22 @@ const experienceCategories = [
     id: 'learning',
     icon: Lightbulb,
     label: 'Independent Learning',
-    color: '#10B981',
     items: [
       {
         title: 'Cloud Computing',
         organization: 'NPTEL',
         type: 'Self-Paced Course',
-        description: 'Completed NPTEL Cloud Computing course covering cloud architecture, service models (IaaS, PaaS, SaaS), deployment strategies, and cloud-native development.',
-        tags: ['Cloud Computing', 'AWS', 'Architecture'],
-        period: '',
+        description:
+          'Completed NPTEL Cloud Computing covering cloud architecture, IaaS/PaaS/SaaS service models, deployment strategies, and cloud-native engineering.',
+        tags: ['Cloud Computing', 'Architecture', 'Deployment'],
       },
       {
         title: 'Microsoft Security & Azure',
         organization: 'Microsoft Learn',
         type: 'Self-Paced Learning',
-        description: 'Completed Microsoft Security Essentials and multiple Microsoft learning paths covering security concepts, Azure fundamentals, and AI-powered protection.',
+        description:
+          'Completed Microsoft Security Essentials and learning paths covering cybersecurity concepts, Azure fundamentals, and AI-powered protection.',
         tags: ['Cybersecurity', 'Azure', 'AI Security'],
-        period: '',
       },
     ],
   },
@@ -95,94 +52,70 @@ const experienceCategories = [
 
 export default function Experience() {
   return (
-    <section id="experience" className="relative py-24 md:py-32">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        {/* Header */}
-        <FadeInUp className="mb-16">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-8 h-px bg-primary" />
-            <span className="text-primary text-sm font-medium tracking-widest uppercase">Experience</span>
-          </div>
-          <h2 className="section-title">
-            Professional{' '}
-            <span className="gradient-text">Journey.</span>
+    <section id="experience" className="py-24 sm:py-32 relative px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto">
+        <FadeInUp className="mb-12">
+          <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-zinc-400">
+            Training &amp; Practice
+          </span>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-zinc-100 leading-tight mt-3 mb-4">
+            Experience &amp; Training.
           </h2>
-          <p className="section-subtitle">
-            Training, project work, and continuous learning that shape my expertise.
+          <p className="text-zinc-400 text-sm sm:text-base max-w-2xl">
+            Structured training programs, independent coursework, and hands-on engineering practice.
           </p>
         </FadeInUp>
 
-        {/* Note */}
-        <FadeInUp delay={0.1} className="mb-12">
-          <div className="glass-card px-5 py-4 rounded-xl border-l-2 border-primary/60 max-w-2xl">
-            <p className="text-muted text-sm">
-              <span className="text-white font-medium">Currently seeking internship opportunities</span> in AI/ML, Full-Stack Development, or Backend Engineering. Open to both remote and on-site positions.
+        <FadeInUp className="mb-10">
+          <div className="bento-card rounded-xl px-5 py-4 border-l-2 border-l-emerald-400 flex items-center gap-3">
+            <Code size={16} className="text-emerald-400 shrink-0" />
+            <p className="text-xs sm:text-sm text-zinc-300">
+              <span className="text-white font-semibold">Open to Internships:</span> Actively seeking software engineering, full-stack, or AI/ML internship roles (Remote or On-Site).
             </p>
           </div>
         </FadeInUp>
 
-        {/* Experience categories */}
-        <div className="space-y-14">
-          {experienceCategories.map((category, catIdx) => {
-            const Icon = category.icon
+        <div className="space-y-12">
+          {experienceCategories.map((cat) => {
+            const Icon = cat.icon
             return (
-              <motion.div
-                key={category.id}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-60px' }}
-                transition={{ delay: catIdx * 0.1, duration: 0.6 }}
-              >
-                {/* Category header */}
-                <div className="flex items-center gap-3 mb-6">
-                  <div
-                    className="w-9 h-9 rounded-xl flex items-center justify-center"
-                    style={{ backgroundColor: `${category.color}15`, border: `1px solid ${category.color}30` }}
-                  >
-                    <Icon size={16} style={{ color: category.color }} />
-                  </div>
-                  <h3 className="font-heading font-semibold text-white">{category.label}</h3>
-                  <div className="flex-grow h-px bg-white/5" />
+              <div key={cat.id}>
+                <div className="flex items-center gap-2.5 mb-5">
+                  <Icon size={16} className="text-zinc-400" />
+                  <h3 className="font-mono-tech text-xs uppercase tracking-widest text-zinc-300">
+                    {cat.label}
+                  </h3>
+                  <div className="flex-1 h-px bg-white/[0.06]" />
                 </div>
 
-                {/* Items */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pl-0 md:pl-12">
-                  {category.items.map((item, i) => (
-                    <motion.div
-                      key={i}
-                      className="glass-card p-5 rounded-xl"
-                      whileHover={{ y: -3 }}
-                      transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-                    >
-                      <div className="flex items-start justify-between mb-2">
-                        <div>
-                          <h4 className="font-heading font-semibold text-white text-sm">{item.title}</h4>
-                          <p className="text-muted text-xs mt-0.5">{item.organization}</p>
-                        </div>
-                        <div className="text-right shrink-0 ml-4">
-                          <span
-                            className="text-xs px-2 py-0.5 rounded-md"
-                            style={{ backgroundColor: `${category.color}15`, color: category.color }}
-                          >
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  {cat.items.map((item, idx) => (
+                    <FadeInUp key={idx} delay={idx * 0.05}>
+                      <div className="bento-card-hover rounded-2xl p-6 h-full flex flex-col">
+                        <div className="flex items-start justify-between gap-4 mb-2">
+                          <div>
+                            <h4 className="text-base font-bold text-zinc-100">{item.title}</h4>
+                            <p className="text-xs text-zinc-400 mt-0.5">{item.organization}</p>
+                          </div>
+                          <span className="font-mono-tech text-[10px] px-2.5 py-1 rounded-md bg-white/[0.05] border border-white/[0.08] text-zinc-300 shrink-0">
                             {item.type}
                           </span>
-                          {item.period && (
-                            <p className="text-muted/50 text-xs mt-1">{item.period}</p>
-                          )}
+                        </div>
+                        <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-4 flex-1">
+                          {item.description}
+                        </p>
+                        <div className="flex flex-wrap gap-1.5">
+                          {item.tags.map((t) => (
+                            <span key={t} className="tech-pill">
+                              {t}
+                            </span>
+                          ))}
                         </div>
                       </div>
-
-                      <p className="text-muted text-xs leading-relaxed mb-3">{item.description}</p>
-
-                      <div className="flex flex-wrap gap-1.5">
-                        {item.tags.map(tag => (
-                          <span key={tag} className="tech-pill text-xs">{tag}</span>
-                        ))}
-                      </div>
-                    </motion.div>
+                    </FadeInUp>
                   ))}
                 </div>
-              </motion.div>
+              </div>
             )
           })}
         </div>
