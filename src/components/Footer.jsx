@@ -1,7 +1,6 @@
 import { FaGithub, FaLinkedin } from 'react-icons/fa'
 import { Mail, FileText } from 'lucide-react'
 import { personalInfo } from '../data/personalInfo'
-import { PixelSprite } from './PixelSprite'
 
 const words = ['EAT,', 'SLEEP,', 'BUILD,', 'REPEAT.']
 
@@ -23,9 +22,11 @@ export default function Footer() {
           </div>
 
           <div className="lg:col-span-4 flex flex-col items-start lg:items-end justify-center gap-3">
-            <div className="w-36 h-36 border-2 border-[#f6f3e4]/25 bg-[#161613] grid place-items-center shadow-[8px_8px_0_#3bff5b]">
-              <PixelSprite name="rocket" className="w-20 h-20" />
-            </div>
+            <div
+              id="footAnchor"
+              className="w-56 h-44 border border-[#f6f3e4]/15 bg-[#161613]/40 grid place-items-center"
+              aria-hidden="true"
+            />
             <span className="font-mono text-[10px] uppercase tracking-widest text-[#a39f8a]">
               sys://end_of_transmission
             </span>

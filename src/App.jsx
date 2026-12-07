@@ -12,11 +12,15 @@ import Timeline from './components/sections/Timeline'
 import Contact from './components/sections/Contact'
 import Footer from './components/Footer'
 import PortfolioChat from './components/PortfolioChat'
+import Keyboard3D from './components/Keyboard3D'
 
 function App() {
   const [booted, setBooted] = useState(false)
+  const [focusTools, setFocusTools] = useState([])
+  const [highlightTools, setHighlightTools] = useState([])
+  const [activeKeyTool, setActiveKeyTool] = useState(null)
+  const [muted, setMuted] = useState(false)
 
-  // Smooth scrolling via Lenis + dynamic Butter / Dark-Ink theme switching on scroll
   useEffect(() => {
     const lenis = new Lenis({
       duration: 1.1,
@@ -59,6 +63,13 @@ function App() {
       {!booted && <BootScreen onComplete={() => setBooted(true)} />}
 
       <div className="bg-grid" aria-hidden="true" />
+      <Keyboard3D
+        focusTools={focusTools}
+        highlightTools={highlightTools}
+        muted={muted}
+        onKeyHover={setActiveKeyTool}
+        onKeyClick={(tool) => setActiveKeyTool(tool)}
+      />
       <Navbar />
 
       <main id="top">
@@ -66,7 +77,13 @@ function App() {
         <MarqueeBands />
         <About />
         <Projects />
-        <Skills />
+        <Skills
+          activeKeyTool={activeKeyTool}
+          muted={muted}
+          onToggleMute={() => setMuted((m) => !m)}
+          onFocusTools={setFocusTools}
+          onHighlightTools={setHighlightTools}
+        />
         <Experience />
         <Timeline />
         <Contact />

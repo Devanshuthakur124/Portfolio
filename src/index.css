@@ -1151,15 +1151,45 @@ body.is-dark .sec-label span {
 
 .kb-dock {
   border: 1.5px dashed var(--line);
-  min-height: 460px;
+  min-height: 480px;
   position: sticky;
   top: 100px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 28px 20px;
+  justify-content: space-between;
+  padding: 20px;
   background: #10100d;
+}
+
+.kb-tip {
+  z-index: 95;
+  pointer-events: none;
+  font-family: var(--f-tag);
+  font-weight: 600;
+  text-transform: uppercase;
+  background: var(--ink);
+  color: var(--neon);
+  border: 1.5px solid var(--neon);
+  white-space: nowrap;
+  padding: 6px 9px;
+  font-size: 11px;
+  transition: opacity 0.15s;
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+.hero-kb {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .hero-kb {
+    display: block;
+    height: clamp(240px, 64vw, 380px);
+    margin-top: 16px;
+  }
 }
 
 .kb-dock::before,
