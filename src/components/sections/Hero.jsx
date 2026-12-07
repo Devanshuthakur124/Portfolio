@@ -1,277 +1,252 @@
-import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowRight, Terminal, ExternalLink } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 import { personalInfo } from '../../data/personalInfo'
-import { projects } from '../../data/projects'
+import { ScrambleText } from '../PixelSprite'
 
-const greetings = ['Hello', 'नमस्ते', 'Sat Sri Akal', 'Hey']
-
-const keyRows = [
-  ['esc', 'F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F8', 'F9', 'F10', 'F11', 'F12'],
-  ['`', '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '=', 'del'],
-  ['tab', 'Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P', '[', ']', '\\'],
-  ['caps', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', ';', "'", 'return'],
-  ['shift', 'Z', 'X', 'C', 'V', 'B', 'N', 'M', ',', '.', '/', 'shift'],
-]
-
-export default function Hero() {
-  const [greetIdx, setGreetIdx] = useState(0)
-  const [activeBuild, setActiveBuild] = useState(0)
-  const [pressedKey, setPressedKey] = useState(null)
+function PixelPortrait() {
+  const frameRef = useRef(null)
+  const canvasRef = useRef(null)
+  const [pxSize, setPxSize] = useState(14)
+  const [clock, setClock] = useState('--:--:--')
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0 })
 
   useEffect(() => {
-    const t = setInterval(() => setGreetIdx((i) => (i + 1) % greetings.length), 2400)
+    const update = () => {
+      try {
+        setClock(
+          new Date().toLocaleTimeString('en-IN', {
+            timeZone: 'Asia/Kolkata',
+            hour12: false,
+          })
+        )
+      } catch {
+        setClock('IST')
+      }
+    }
+    update()
+    const t = setInterval(update, 1000)
     return () => clearInterval(t)
   }, [])
 
   useEffect(() => {
-    const onKeyDown = (e) => {
-      if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return
-      setPressedKey(e.key.toUpperCase())
-      if (['1', '2', '3', '4'].includes(e.key)) {
-        setActiveBuild(Number(e.key) - 1)
-      }
-    }
-    const onKeyUp = () => setPressedKey(null)
-    window.addEventListener('keydown', onKeyDown)
-    window.addEventListener('keyup', onKeyUp)
-    return () => {
-      window.removeEventListener('keydown', onKeyDown)
-      window.removeEventListener('keyup', onKeyUp)
-    }
-  }, [])
+    const canvas = canvasRef.current
+    if (!canvas) return
+    const ctx = canvas.getContext('2d')
+    const offscreen = document.createElement('canvas')
+    const octx = offscreen.getContext('2d')
+    const img = new Image()
+    img.src = personalInfo.profileImage
 
-  const currentProject = projects[activeBuild] || projects[0]
+    const renderMosaic = (block) => {
+      const rect = canvas.getBoundingClientRect()
+      if (!rect.width || !rect.height) return
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      canvas.width = Math.round(rect.width * dpr)
+      canvas.height = Math.round(rect.height * dpr)
+
+      if (!img.complete || !img.naturalWidth) return
+
+      const cols = Math.max(8, Math.ceil(canvas.width / block))
+      const rows = Math.max(10, Math.ceil(canvas.height / block))
+      offscreen.width = cols
+      offscreen.height = rows
+
+      // Cover crop
+      const scale = Math.max(canvas.width / img.width, canvas.height / img.height)
+      const sw = canvas.width / scale
+      const sh = canvas.height / scale
+      const sx = (img.width - sw) / 2
+      const sy = (img.height - sh) * 0.25
+
+      octx.imageSmoothingEnabled = true
+      octx.drawImage(img, sx, sy, sw, sh, 0, 0, cols, rows)
+
+      ctx.imageSmoothingEnabled = false
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
+      ctx.drawImage(offscreen, 0, 0, cols, rows, 0, 0, canvas.width, canvas.height)
+    }
+
+    img.onload = () => renderMosaic(pxSize)
+    if (img.complete) renderMosaic(pxSize)
+
+    const onResize = () => renderMosaic(pxSize)
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [pxSize])
+
+  const handleMouseMove = (e) => {
+    const el = frameRef.current
+    if (!el) return
+    const rect = el.getBoundingClientRect()
+    const px = (e.clientX - rect.left) / rect.width - 0.5
+    const py = (e.clientY - rect.top) / rect.height - 0.5
+    setTilt({ rx: -py * 10, ry: px * 10 })
+    // Reveal crisp detail when hovering portrait
+    setPxSize(3)
+  }
+
+  const handleMouseLeave = () => {
+    setTilt({ rx: 0, ry: 0 })
+    setPxSize(14)
+  }
 
   return (
-    <section
-      id="home"
-      className="relative min-h-[100dvh] overflow-x-clip pt-28 lg:pt-32 pb-16 px-4 sm:px-6 lg:px-8 flex items-center"
-    >
-      <div className="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        {/* Left Column: Intro */}
-        <div className="lg:col-span-6 space-y-6">
-          {/* Status Badge */}
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08]"
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-            </span>
-            <span className="font-mono-tech text-xs text-zinc-300">Available for Work</span>
-          </motion.div>
-
-          {/* Rotating Greeting */}
-          <div className="h-6 overflow-hidden">
-            <AnimatePresence mode="wait">
-              <motion.p
-                key={greetings[greetIdx]}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.3 }}
-                className="font-mono-tech text-sm text-zinc-400"
-              >
-                {greetings[greetIdx]}, I am
-              </motion.p>
-            </AnimatePresence>
-          </div>
-
-          {/* Main Name Heading */}
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-4xl sm:text-5xl lg:text-6xl 2xl:text-7xl font-extrabold tracking-tight text-zinc-100 leading-[1.06]"
-          >
-            {personalInfo.name}
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-lg sm:text-xl font-semibold text-zinc-300"
-          >
-            AI/ML Enthusiast &amp; Full-Stack Developer
-          </motion.p>
-
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="text-sm sm:text-base text-zinc-400 leading-relaxed max-w-xl"
-          >
-            I am a Computer Science Engineering student at Amritsar College of Engineering &amp; Technology, India. I engineer intelligent AI applications, scalable backend APIs, and clean, production-ready web experiences.
-          </motion.p>
-
-          {/* Action Buttons */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="flex flex-wrap items-center gap-3 pt-2"
-          >
-            <button
-              onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-zinc-100 text-zinc-950 hover:bg-white transition-all shadow-[0_0_25px_rgba(255,255,255,0.12)]"
-            >
-              Explore Projects
-              <ArrowRight size={16} />
-            </button>
-
-            <a
-              href="/Devanshu_Thakur_Resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-white/[0.04] border border-white/[0.1] text-zinc-200 hover:bg-white/[0.08] hover:border-white/20 transition-all"
-            >
-              View Resume
-            </a>
-
-            <button
-              onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-white/[0.04] border border-white/[0.1] text-zinc-200 hover:bg-white/[0.08] hover:border-white/20 transition-all"
-            >
-              Let's connect
-            </button>
-          </motion.div>
+    <div className="hero-visual">
+      <div
+        ref={frameRef}
+        className="portrait"
+        id="portraitFrame"
+        style={{
+          transform: `perspective(1200px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+        }}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+      >
+        {/* Top OS Window Bar */}
+        <div className="win-bar">
+          <span className="win-dots" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </span>
+          <span className="flex-1 text-center">devanshu_thakur.jpg</span>
+          <span className="win-px">PX {pxSize === 3 ? 'HD' : String(pxSize).padStart(2, '0')}</span>
         </div>
 
-        {/* Right Column: Interactive Workstation (rishimistry.in inspired) */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.25 }}
-          className="lg:col-span-6"
-        >
-          <div className="bento-card rounded-2xl p-4 sm:p-5">
-            {/* Workstation Header */}
-            <div className="flex items-center justify-between mb-3 pb-3 border-b border-white/[0.07]">
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
-                <span className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
-                <span className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
-                <span className="ml-2 font-mono-tech text-[11px] text-zinc-400">
-                  Interactive Workstation.
-                </span>
-              </div>
-              <span className="font-mono-tech text-[10px] text-zinc-500">
-                PRESS 1–4 TO SWITCH
-              </span>
-            </div>
+        {/* Portrait Canvas Stage */}
+        <div className="portrait-stage">
+          <canvas
+            ref={canvasRef}
+            id="portraitCanvas"
+            className="w-full h-full block"
+            aria-label={`Portrait of ${personalInfo.name}`}
+          />
 
-            {/* Laptop Screen: Live Project Preview */}
-            <div className="rounded-xl overflow-hidden border border-white/[0.08] bg-[#09090b] mb-4">
-              <div className="relative h-48 sm:h-56 overflow-hidden">
-                <img
-                  src={currentProject.image}
-                  alt={currentProject.title}
-                  className="w-full h-full object-cover transition-all duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#09090b] via-[#09090b]/40 to-transparent" />
-                <div className="absolute bottom-3 left-4 right-4 flex items-end justify-between">
-                  <div>
-                    <span className="font-mono-tech text-[10px] text-emerald-400 uppercase tracking-wider">
-                      {currentProject.number} // {currentProject.tags[0]}
-                    </span>
-                    <h3 className="text-lg font-bold text-white">{currentProject.title}</h3>
-                  </div>
-                  <button
-                    onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
-                    className="inline-flex items-center gap-1 text-xs font-mono-tech text-zinc-200 bg-white/10 hover:bg-white/20 px-2.5 py-1 rounded-md backdrop-blur-md transition-colors"
-                  >
-                    Inspect <ExternalLink size={11} />
-                  </button>
-                </div>
-              </div>
-
-              {/* Mini Terminal Strip */}
-              <div className="px-3.5 py-2.5 bg-[#0d0d11] border-t border-white/[0.06] flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 font-mono-tech text-[11px] text-zinc-400 truncate">
-                  <Terminal size={12} className="text-emerald-400 shrink-0" />
-                  <span className="truncate">
-                    stack: {currentProject.tech.slice(0, 4).join(' · ')}
-                  </span>
-                </div>
-                <div className="flex gap-1 shrink-0">
-                  {projects.map((p, idx) => (
-                    <button
-                      key={p.id}
-                      onClick={() => setActiveBuild(idx)}
-                      className={`w-6 h-5 rounded font-mono-tech text-[10px] transition-colors ${
-                        activeBuild === idx
-                          ? 'bg-zinc-100 text-zinc-950 font-bold'
-                          : 'bg-white/[0.05] text-zinc-400 hover:bg-white/10'
-                      }`}
-                    >
-                      0{idx + 1}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Interactive MacBook Keyboard Deck */}
-            <div className="rounded-xl bg-[#111115] border border-white/[0.06] p-2.5 space-y-1 select-none">
-              {keyRows.map((row, rIdx) => (
-                <div key={rIdx} className="flex gap-1 justify-center">
-                  {row.map((k, kIdx) => {
-                    const isProjectKey = ['1', '2', '3', '4'].includes(k)
-                    const isPressed = pressedKey === k.toUpperCase() || (isProjectKey && activeBuild === Number(k) - 1)
-                    const isWide = ['del', 'tab', 'caps', 'return', 'shift'].includes(k)
-                    return (
-                      <button
-                        key={`${rIdx}-${kIdx}`}
-                        type="button"
-                        onClick={() => {
-                          if (isProjectKey) setActiveBuild(Number(k) - 1)
-                          setPressedKey(k.toUpperCase())
-                          setTimeout(() => setPressedKey(null), 160)
-                        }}
-                        className={`h-6 sm:h-7 ${
-                          isWide ? 'px-2 text-[8px]' : 'flex-1 text-[9px]'
-                        } rounded-[5px] font-mono-tech flex items-center justify-center border transition-all ${
-                          isPressed
-                            ? 'bg-zinc-100 text-zinc-950 border-white translate-y-[1px]'
-                            : isProjectKey
-                            ? 'bg-white/[0.08] text-zinc-200 border-white/[0.14] hover:bg-white/[0.15]'
-                            : 'bg-[#18181d] text-zinc-500 border-white/[0.05] hover:text-zinc-300'
-                        }`}
-                      >
-                        {k}
-                      </button>
-                    )
-                  })}
-                </div>
-              ))}
-              {/* Spacebar row */}
-              <div className="flex gap-1 justify-center pt-0.5">
-                {['fn', 'ctrl', 'opt', 'cmd'].map((k) => (
-                  <div
-                    key={k}
-                    className="h-6 px-2 rounded-[5px] bg-[#18181d] border border-white/[0.05] text-zinc-500 font-mono-tech text-[8px] flex items-center justify-center"
-                  >
-                    {k}
-                  </div>
-                ))}
-                <div className="h-6 flex-1 max-w-[180px] rounded-[5px] bg-[#18181d] border border-white/[0.05]" />
-                {['cmd', 'opt'].map((k, i) => (
-                  <div
-                    key={`${k}-${i}`}
-                    className="h-6 px-2 rounded-[5px] bg-[#18181d] border border-white/[0.05] text-zinc-500 font-mono-tech text-[8px] flex items-center justify-center"
-                  >
-                    {k}
-                  </div>
-                ))}
-              </div>
-            </div>
+          {/* Curved Corner SVG Text */}
+          <div className="corner-arc" aria-hidden="true">
+            <svg viewBox="0 0 150 150" className="w-full h-full overflow-visible">
+              <defs>
+                <path id="arcPath" d="M 6 112 A 106 106 0 0 0 112 6" />
+              </defs>
+              <path className="arc-guide" d="M 6 130 A 124 124 0 0 0 130 6" />
+              <text>
+                <textPath href="#arcPath" startOffset="50%" textAnchor="middle">
+                  AI/ML · FULL-STACK · DEV
+                </textPath>
+              </text>
+            </svg>
           </div>
-        </motion.div>
+
+          <span className="corner tl" />
+          <span className="corner tr" />
+          <span className="corner bl" />
+          <span className="corner br" />
+        </div>
+
+        {/* Bottom Window Bar */}
+        <div className="win-foot">
+          <span>{personalInfo.coords}</span>
+          <span>
+            {personalInfo.timezoneLabel} {clock}
+          </span>
+        </div>
+
+        {/* Neon Sticker Badge */}
+        <div className="sticker-tag">
+          HOVER TO FOCUS
+          <br />
+          B.TECH CSE 23–27
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default function Hero() {
+  const scrollTo = (e, id) => {
+    e.preventDefault()
+    document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' })
+  }
+
+  return (
+    <section className="hero" id="hero" data-theme="light">
+      <div className="wrap hero-grid">
+        {/* Left: Editorial Neo-Brutalist Copy */}
+        <div className="hero-copy">
+          <p className="hero-hi">
+            <span className="tag-ink">HELLO // PORTFOLIO v2.6</span>
+            <span className="caret" aria-hidden="true" />
+          </p>
+
+          <h1 className="hero-name" aria-label={personalInfo.name}>
+            <span className="name-big" id="nameBig" aria-hidden="true">
+              {[...personalInfo.firstName].map((ch, idx) => (
+                <span key={idx}>{ch}</span>
+              ))}
+            </span>
+            <span className="name-tape">
+              <ScrambleText text={`${personalInfo.restName} · AI/ML & Full-Stack`} duration={1000} />
+            </span>
+          </h1>
+
+          <p className="hero-statement">
+            I build <mark>intelligent systems</mark> people can actually use, from the{' '}
+            <span className="u-px">first screen</span> to the server behind it.
+          </p>
+
+          <div className="hero-cta">
+            <a
+              href="#work"
+              onClick={(e) => scrollTo(e, '#work')}
+              className="btn-brutal btn-ink"
+            >
+              <span>Explore Work</span>
+              <span>→</span>
+            </a>
+
+            <a
+              href={personalInfo.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-brutal btn-line"
+            >
+              <span>Resume ↗</span>
+            </a>
+
+            <a
+              href="#contact"
+              onClick={(e) => scrollTo(e, '#contact')}
+              className="btn-brutal btn-line"
+            >
+              <span>Let's Connect</span>
+            </a>
+          </div>
+
+          <p className="hero-meta">
+            <span className="pin" aria-hidden="true" />
+            <span>
+              {personalInfo.education.institution} · {personalInfo.education.location}
+            </span>
+          </p>
+
+          <p className="hero-avail">
+            <i className="blink" aria-hidden="true" />
+            <span>{personalInfo.availability}</span>
+          </p>
+        </div>
+
+        {/* Right: Pixel Mosaic Portrait Frame */}
+        <PixelPortrait />
+      </div>
+
+      {/* Bottom Hero Foot */}
+      <div className="wrap hero-foot">
+        <span className="scroll-cue">
+          <i aria-hidden="true" />
+          <span>Scroll to explore</span>
+        </span>
+        <span className="hero-index">
+          Portfolio · 2026 · {personalInfo.version}
+        </span>
       </div>
     </section>
   )

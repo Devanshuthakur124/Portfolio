@@ -1,40 +1,60 @@
 export const personalInfo = {
   name: "Devanshu Thakur",
+  firstName: "Devanshu",
+  restName: "Thakur",
+  initials: "DT",
+  version: "v2.6",
+  role: "AI/ML & Full-Stack Software Engineer",
   titles: [
     "AI/ML Enthusiast",
     "Full-Stack Developer",
     "Software Developer",
     "Backend Explorer",
-    "Technology Enthusiast",
   ],
-  tagline: "Building Intelligent Digital Experiences.",
+  tagline: "I build things people can actually use, from the first screen to the server behind it.",
   description:
-    "Exploring the intersection of Artificial Intelligence and Software Engineering to build meaningful digital solutions.",
+    "B.Tech Computer Science & Engineering (AI & ML) student building intelligent RAG pipelines, autonomous web-to-API systems, and responsive full-stack web apps.",
   bio: `I'm Devanshu Thakur, a Computer Science Engineering student who enjoys building software and exploring emerging technologies.
 
 From developing full-stack applications to experimenting with AI-powered solutions and machine learning models, I continuously explore how technology can solve practical problems.
 
 I believe in learning by building, experimenting with new ideas, and improving through real-world development.`,
-  bioLong: `I'm a Computer Science Engineering student passionate about building intelligent applications, modern web experiences, and technology-driven solutions.
-
-My interests lie at the intersection of Artificial Intelligence, Machine Learning, Full-Stack Development, and Backend Engineering.
-
-I enjoy experimenting with emerging technologies, developing practical projects, exploring APIs, and turning complex ideas into functional digital products.`,
   education: {
-    degree: "B.Tech in Computer Science Engineering",
+    degree: "B.Tech in Computer Science & Engineering (AI & ML)",
     institution: "Amritsar College of Engineering & Technology",
-    location: "Amritsar",
+    location: "Amritsar · Bilaspur, HP",
     period: "2023–2027",
   },
+  coords: "31.63° N, 74.87° E",
+  timezoneLabel: "IST",
   social: {
     linkedin: "https://www.linkedin.com/in/devanshuthakur124/",
     github: "https://github.com/Devanshuthakur124",
     email: "devanshuthakur124@gmail.com",
+    phone: "+91 90151 72265",
   },
-  floatingTech: [
-    "React.js", "Python", "Java", "FastAPI", "MongoDB",
-    "Machine Learning", "Django", "JavaScript",
-  ],
-  availability: "Open to opportunities",
+  resumeUrl: "/Devanshu_Thakur_Resume.pdf",
+  availability: "Open to AI/ML & Full-Stack Internships",
   profileImage: "/images/profile.jpg",
+  marquee: {
+    tech: [
+      "PYTHON",
+      "REACT.JS",
+      "FASTAPI",
+      "DJANGO REST",
+      "GROQ LPU",
+      "CHROMADB",
+      "NODE.JS",
+      "MACHINE LEARNING",
+      "DOCKER",
+      "SQL / MONGODB",
+    ],
+    mottos: [
+      "SHIP REAL PRODUCTS",
+      "ZERO HALLUCINATIONS",
+      "CLEAN ARCHITECTURE",
+      "BUILD TO LEARN",
+      "END-TO-END ENGINEERING",
+    ],
+  },
 };

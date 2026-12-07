@@ -1,115 +1,196 @@
-import { FadeInUp } from '../ui/Motion'
+import { useState, useRef, useCallback } from 'react'
+import { Volume2, VolumeX } from 'lucide-react'
 import { skillCategories } from '../../data/skills'
+import { PixelSprite, ScrambleText } from '../PixelSprite'
 
-const rowOneSkills = [
-  { name: 'React.js', level: 'Frontend', devicon: 'devicon-react-original colored' },
-  { name: 'Python', level: 'Core', devicon: 'devicon-python-plain colored' },
-  { name: 'JavaScript', level: 'Frontend', devicon: 'devicon-javascript-plain colored' },
-  { name: 'FastAPI', level: 'Backend', devicon: 'devicon-fastapi-plain colored' },
-  { name: 'Django REST', level: 'Backend', devicon: 'devicon-django-plain' },
-  { name: 'Node.js', level: 'Backend', devicon: 'devicon-nodejs-plain colored' },
-  { name: 'MongoDB', level: 'Database', devicon: 'devicon-mongodb-plain colored' },
-  { name: 'Java', level: 'Core', devicon: 'devicon-java-plain colored' },
-]
-
-const rowTwoSkills = [
-  { name: 'Scikit-learn', level: 'AI / ML', devicon: 'devicon-scikitlearn-plain colored' },
-  { name: 'C++', level: 'Core', devicon: 'devicon-cplusplus-plain colored' },
-  { name: 'Express.js', level: 'Backend', devicon: 'devicon-express-original' },
-  { name: 'SQL', level: 'Database', devicon: 'devicon-mysql-plain colored' },
-  { name: 'HTML5', level: 'Frontend', devicon: 'devicon-html5-plain colored' },
-  { name: 'CSS3', level: 'Frontend', devicon: 'devicon-css3-plain colored' },
-  { name: 'Git & GitHub', level: 'Tools', devicon: 'devicon-git-plain colored' },
-  { name: 'Vite', level: 'Frontend', devicon: 'devicon-vitejs-plain colored' },
-]
-
-function MarqueeRow({ items, direction = 'left' }) {
-  const trackClass = direction === 'left' ? 'marquee-track-left' : 'marquee-track-right'
-  return (
-    <div className="relative overflow-hidden py-2 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-      <div className={`${trackClass} gap-4`}>
-        {[...items, ...items].map((skill, idx) => (
-          <div
-            key={`${skill.name}-${idx}`}
-            className="bento-card rounded-xl px-5 py-3.5 flex items-center gap-3.5 min-w-[200px] shrink-0"
-          >
-            <i className={`${skill.devicon} text-2xl`} />
-            <div>
-              <p className="text-sm font-bold text-zinc-100 leading-tight">{skill.name}</p>
-              <p className="font-mono-tech text-[10px] text-zinc-500 uppercase mt-0.5">
-                {skill.level}
-              </p>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
+const spriteMap = {
+  programming: 'terminal',
+  frontend: 'screen',
+  backend: 'server',
+  database: 'db',
+  'ai-ml': 'bot',
+  tools: 'stack',
 }
 
+const keyBoardRows = [
+  ['1', '2', '3', '4', '5', '6'],
+  ['Q', 'W', 'E', 'R', 'T', 'Y'],
+  ['A', 'S', 'D', 'F', 'G', 'H'],
+  ['Z', 'X', 'C', 'V', 'B', 'N'],
+]
+
 export default function Skills() {
+  const [focusIdx, setFocusIdx] = useState(0)
+  const [litTool, setLitTool] = useState(null)
+  const [muted, setMuted] = useState(false)
+  const audioRef = useRef(null)
+
+  const flatSkills = skillCategories.flatMap((cat, cIdx) =>
+    cat.skills.map((s) => ({ name: s.name, catIdx: cIdx }))
+  )
+
+  const playClick = useCallback(
+    (freq = 440) => {
+      if (muted) return
+      try {
+        if (!audioRef.current) {
+          const Ctx = window.AudioContext || window.webkitAudioContext
+          if (!Ctx) return
+          audioRef.current = new Ctx()
+        }
+        const ctx = audioRef.current
+        if (ctx.state === 'suspended') ctx.resume()
+        const osc = ctx.createOscillator()
+        const gain = ctx.createGain()
+        osc.type = 'square'
+        osc.frequency.setValueAtTime(freq, ctx.currentTime)
+        gain.gain.setValueAtTime(0.06, ctx.currentTime)
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08)
+        osc.connect(gain)
+        gain.connect(ctx.destination)
+        osc.start()
+        osc.stop(ctx.currentTime + 0.09)
+      } catch {
+        // Ignore audio block
+      }
+    },
+    [muted]
+  )
+
+  const activeCategory = skillCategories[focusIdx] || skillCategories[0]
+
   return (
-    <section id="skills" className="py-24 sm:py-32 relative bg-transparent overflow-hidden px-4 sm:px-6 lg:px-8">
-      <div className="max-w-6xl mx-auto">
-        {/* Header */}
-        <FadeInUp className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div>
-            <span className="font-mono-tech text-xs uppercase tracking-[0.2em] text-zinc-400">
-              Technology &amp; Expertise
-            </span>
-            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter text-zinc-100 leading-[1.08] mt-3 mb-4">
-              BEYOND THE CODE.
+    <section className="skills-section" id="skills" data-theme="dark">
+      <div className="wrap skills-grid">
+        {/* Left: Numbered Inventory Rows */}
+        <div>
+          <div className="mb-10">
+            <div className="sec-label">
+              <span>[02]</span> Skills Inventory
+            </div>
+            <h2 className="sec-title">
+              <ScrambleText text="Stack & Tools." />
             </h2>
-            <p className="text-zinc-400 text-sm sm:text-base max-w-2xl">
-              An evolving collection of technologies, tools, and frameworks I use to transform ideas into functional digital experiences.
+            <p className="sec-sub">
+              Hover a domain or press keys in the keyboard dock to inspect tools across programming, full-stack, databases, and AI/ML.
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-3">
-            <div className="bento-card rounded-xl px-4 py-2.5">
-              <span className="font-mono-tech text-xs text-zinc-100 font-bold">25+</span>
-              <span className="font-mono-tech text-[11px] text-zinc-400 ml-2">TECHNOLOGIES</span>
-            </div>
-            <div className="bento-card rounded-xl px-4 py-2.5">
-              <span className="font-mono-tech text-xs text-zinc-100 font-bold">06</span>
-              <span className="font-mono-tech text-[11px] text-zinc-400 ml-2">CORE DOMAINS</span>
-            </div>
-          </div>
-        </FadeInUp>
-
-        {/* Dual-Row Infinite Marquee */}
-        <div className="mb-14 space-y-2">
-          <div className="flex items-center justify-between mb-3">
-            <span className="font-mono-tech text-[11px] text-zinc-500 uppercase tracking-wider">
-              Continuous Stack Evolution
-            </span>
-            <span className="font-mono-tech text-[11px] text-zinc-500">HOVER TO PAUSE</span>
-          </div>
-          <MarqueeRow items={rowOneSkills} direction="left" />
-          <MarqueeRow items={rowTwoSkills} direction="right" />
-        </div>
-
-        {/* Categorized Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {skillCategories.map((category, idx) => (
-            <FadeInUp key={category.id} delay={idx * 0.05}>
-              <div className="bento-card-hover rounded-2xl p-6 h-full">
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-base font-bold text-zinc-100">{category.label}</h3>
-                  <span className="font-mono-tech text-[11px] text-zinc-500">
-                    0{category.skills.length}
-                  </span>
+          <div className="skill-list" id="inventory">
+            {skillCategories.map((cat, idx) => (
+              <div
+                key={cat.id}
+                className={`skill-row ${focusIdx === idx ? 'is-focus' : ''}`}
+                onMouseEnter={() => {
+                  setFocusIdx(idx)
+                  playClick(320 + idx * 60)
+                }}
+              >
+                <span className="skill-idx">0{idx + 1}</span>
+                <div>
+                  <h3 className="skill-name">
+                    {cat.label}
+                    <span className="slot-count">×{cat.skills.length}</span>
+                  </h3>
+                  <div className="tools">
+                    {cat.skills.map((s) => (
+                      <span
+                        key={s.name}
+                        className={`tool ${litTool === s.name ? 'is-lit' : ''}`}
+                        onMouseEnter={() => {
+                          setLitTool(s.name)
+                          playClick(520)
+                        }}
+                        onMouseLeave={() => setLitTool(null)}
+                      >
+                        {s.name}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-                <div className="flex flex-wrap gap-2">
-                  {category.skills.map((skill) => (
-                    <span key={skill.name} className="tech-pill">
-                      {skill.name}
-                    </span>
-                  ))}
+                <div className="skill-sprite">
+                  <PixelSprite name={spriteMap[cat.id] || 'terminal'} className="w-10 h-10" />
                 </div>
               </div>
-            </FadeInUp>
-          ))}
+            ))}
+          </div>
+        </div>
+
+        {/* Right: Retro Keyboard Dock */}
+        <div>
+          <div className="kb-dock" id="kbDock">
+            <div className="w-full flex items-center justify-between mb-6 text-[11px] font-mono uppercase text-[#a39f8a]">
+              <span>24 keys · {skillCategories.length} areas</span>
+              <button
+                type="button"
+                onClick={() => setMuted((m) => !m)}
+                className="inline-flex items-center gap-1.5 border border-[#f6f3e4]/30 px-2.5 py-1 hover:border-[#3bff5b] hover:text-[#3bff5b] transition-colors"
+              >
+                {muted ? <VolumeX size={13} /> : <Volume2 size={13} />}
+                SND: {muted ? 'OFF' : 'ON'}
+              </button>
+            </div>
+
+            {/* Active Skill Display */}
+            <div className="text-center mb-6">
+              <span className="font-mono text-xs uppercase text-[#a39f8a] block">
+                ACTIVE DOMAIN // {activeCategory.label}
+              </span>
+              <div className="px-font text-3xl sm:text-4xl text-[#3bff5b] mt-1 min-h-[40px]">
+                {litTool || activeCategory.skills[0]?.name}
+              </div>
+            </div>
+
+            {/* Interactive Mechanical Key Grid */}
+            <div className="bg-[#161613] border-2 border-[#f6f3e4]/25 p-4 shadow-[8px_8px_0_#3bff5b] w-full max-w-md">
+              <div className="space-y-2">
+                {keyBoardRows.map((row, rIdx) => (
+                  <div key={rIdx} className="grid grid-cols-6 gap-2">
+                    {row.map((keyLabel, kIdx) => {
+                      const flatIdx = rIdx * 6 + kIdx
+                      const mapped = flatSkills[flatIdx % flatSkills.length]
+                      const isInFocusCat = mapped.catIdx === focusIdx
+                      const isLit = litTool === mapped.name
+
+                      return (
+                        <button
+                          key={keyLabel}
+                          type="button"
+                          onMouseEnter={() => {
+                            setFocusIdx(mapped.catIdx)
+                            setLitTool(mapped.name)
+                            playClick(300 + flatIdx * 32)
+                          }}
+                          onClick={() => {
+                            setFocusIdx(mapped.catIdx)
+                            setLitTool(mapped.name)
+                            playClick(360 + flatIdx * 32)
+                          }}
+                          title={mapped.name}
+                          className={`aspect-square border-2 font-mono text-xs font-bold flex flex-col items-center justify-center transition-all select-none ${
+                            isLit
+                              ? 'bg-[#3bff5b] text-[#0b0b09] border-[#3bff5b] translate-y-[2px]'
+                              : isInFocusCat
+                              ? 'bg-[#24241f] text-[#3bff5b] border-[#3bff5b]'
+                              : 'bg-[#0b0b09] text-[#f6f3e4]/75 border-[#f6f3e4]/25 hover:border-[#3bff5b]'
+                          }`}
+                        >
+                          <span>{keyLabel}</span>
+                          <span className="text-[8px] opacity-60 truncate max-w-[90%]">
+                            {mapped.name.split(' ')[0]}
+                          </span>
+                        </button>
+                      )
+                    })}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="w-full text-right mt-6 font-mono text-[11px] uppercase text-[#3bff5b]">
+              Hover or tap a key to highlight
+            </div>
+          </div>
         </div>
       </div>
     </section>
