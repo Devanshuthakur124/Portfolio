@@ -153,17 +153,24 @@ function PixelPortrait() {
       pointerRef.current = { x: e.clientX - rect.left, y: e.clientY - rect.top }
       dirty = true
     }
+    const onDown = (e) => {
+      const rect = canvas.getBoundingClientRect()
+      pointerRef.current = { x: e.clientX - rect.left, y: e.clientY - rect.top }
+      dirty = true
+    }
     const onLeave = () => {
       pointerRef.current = null
       dirty = true
     }
     stage?.addEventListener('pointermove', onMove)
+    stage?.addEventListener('pointerdown', onDown)
     stage?.addEventListener('pointerleave', onLeave)
 
     return () => {
       cancelAnimationFrame(rafId)
       window.removeEventListener('resize', resize)
       stage?.removeEventListener('pointermove', onMove)
+      stage?.removeEventListener('pointerdown', onDown)
       stage?.removeEventListener('pointerleave', onLeave)
     }
   }, [])

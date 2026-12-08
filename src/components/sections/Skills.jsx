@@ -55,6 +55,7 @@ export default function Skills({
                   key={cat.id}
                   className={`skill-row ${focusIdx === idx || hasActiveKey ? 'is-focus' : ''}`}
                   onMouseEnter={() => handleRowEnter(cat, idx)}
+                  onClick={() => handleRowEnter(cat, idx)}
                 >
                   <span className="skill-idx">0{idx + 1}</span>
                   <div>
@@ -100,7 +101,7 @@ export default function Skills({
             </div>
 
             {/* The Three.js 3D Keyboard floats & docks directly inside this space */}
-            <div className="h-[340px] w-full" aria-hidden="true" />
+            <div className="h-[clamp(200px,54vw,340px)] w-full" aria-hidden="true" />
 
             <div className="w-full flex items-center justify-between mt-auto font-mono text-[11px] uppercase">
               <span className="text-[#a39f8a]">

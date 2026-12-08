@@ -257,10 +257,10 @@ export default function Contact() {
                   <span className="font-mono text-[10px] uppercase text-[#a39f8a] block">
                     Email
                   </span>
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <a
                       href={`mailto:${personalInfo.social.email}`}
-                      className="text-sm sm:text-base text-[#f6f3e4] hover:text-[#3bff5b] transition-colors truncate"
+                      className="text-sm sm:text-base text-[#f6f3e4] hover:text-[#3bff5b] transition-colors break-all"
                     >
                       {personalInfo.social.email}
                     </a>

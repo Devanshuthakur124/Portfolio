@@ -60,12 +60,12 @@ export default function PortfolioChat() {
   }
 
   return (
-    <div className="fixed bottom-5 right-5 z-[120]">
+    <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-[120]">
       {open && (
         <section
           role="dialog"
           aria-label="Portfolio Assistant"
-          className="mb-3 w-[min(360px,calc(100vw-40px))] bg-[#fffbea] text-[#0b0b09] border-2 border-[#0b0b09] shadow-[8px_8px_0_#0b0b09] flex flex-col max-h-[520px]"
+          className="mb-3 w-[min(360px,calc(100vw-32px))] bg-[#fffbea] text-[#0b0b09] border-2 border-[#0b0b09] shadow-[8px_8px_0_#0b0b09] flex flex-col max-h-[72dvh] sm:max-h-[520px]"
         >
           {/* Window Bar */}
           <div className="bg-[#ffe98a] border-b-2 border-[#0b0b09] px-3 py-2 flex items-center justify-between font-mono text-[11px] font-bold uppercase">

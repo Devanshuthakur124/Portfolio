@@ -456,7 +456,7 @@ export default function Keyboard3D({ focusTools = [], highlightTools = [], muted
         target = {
           x: dockRect.left + dockRect.width / 2,
           y: dockRect.top + dockRect.height * 0.52,
-          s: Math.min(dockRect.width * 0.9, 520),
+          s: Math.min(dockRect.width * 0.86, W * 0.84, 520),
           rx: 0.9,
           ry: -0.38,
           rz: 0.1,
@@ -466,7 +466,7 @@ export default function Keyboard3D({ focusTools = [], highlightTools = [], muted
         target = {
           x: footRect.left + footRect.width / 2,
           y: footRect.top + footRect.height / 2,
-          s: footRect.width * 0.92,
+          s: Math.min(footRect.width * 0.9, W * 0.82),
           rx: 0.9,
           ry: 0.35,
           rz: -0.08,
@@ -476,10 +476,10 @@ export default function Keyboard3D({ focusTools = [], highlightTools = [], muted
         target = {
           x: mr.left + mr.width / 2,
           y: mr.top + mr.height / 2,
-          s: Math.min(mr.width * 0.84, 420),
+          s: Math.min(mr.width * 0.88, W * 0.84, 420),
           rx: 0.86,
-          ry: -0.28,
-          rz: 0.08,
+          ry: -0.25,
+          rz: 0.06,
         }
       } else if (portraitEl) {
         const pr = portraitEl.getBoundingClientRect()

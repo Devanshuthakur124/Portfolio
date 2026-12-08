@@ -144,23 +144,43 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       <div className={`mnav ${mobileOpen ? 'is-open' : ''}`} id="mnav">
-        {navLinks.map((link) => (
+        <div className="flex flex-col gap-2">
+          {navLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={(e) => scrollTo(e, link.href)}
+            >
+              {link.label}
+            </a>
+          ))}
           <a
-            key={link.href}
-            href={link.href}
-            onClick={(e) => scrollTo(e, link.href)}
+            href={personalInfo.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setMobileOpen(false)}
           >
-            {link.label}
+            Resume ↗
           </a>
-        ))}
-        <a
-          href={personalInfo.resumeUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => setMobileOpen(false)}
-        >
-          Resume ↗
-        </a>
+        </div>
+        <div className="mt-8 pt-6 border-t border-[#3bff5b]/30 flex flex-wrap gap-3 font-mono text-xs uppercase">
+          <a
+            href={`mailto:${personalInfo.social.email}`}
+            className="!text-sm !font-mono border-2 border-[#3bff5b] px-4 py-2 text-[#3bff5b]"
+            onClick={() => setMobileOpen(false)}
+          >
+            Email Me
+          </a>
+          <a
+            href={personalInfo.social.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="!text-sm !font-mono border-2 border-[#f6f3e4]/40 px-4 py-2 text-[#f6f3e4]"
+            onClick={() => setMobileOpen(false)}
+          >
+            LinkedIn ↗
+          </a>
+        </div>
       </div>
     </>
   )
