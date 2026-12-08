@@ -553,10 +553,14 @@ body.is-dark .sec-label span {
 
 .hero-grid {
   flex: 1;
-  grid-template-columns: 1.12fr 0.88fr;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
   align-items: center;
   gap: clamp(24px, 4vw, 68px);
   display: grid;
+}
+
+.hero-copy {
+  min-width: 0;
 }
 
 .hero-hi {
@@ -586,12 +590,14 @@ body.is-dark .sec-label span {
   font-family: var(--f-pixel);
   letter-spacing: -0.02em;
   user-select: none;
-  margin-left: -0.04em;
-  font-size: clamp(54px, 14.5vw, 210px);
+  margin-left: -0.03em;
+  font-size: clamp(32px, 6.4vw, 114px);
   font-weight: 700;
-  line-height: 0.84;
-  display: flex;
-  flex-wrap: wrap;
+  line-height: 0.9;
+  display: inline-flex;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  max-width: 100%;
 }
 
 .name-big span {
@@ -1756,6 +1762,9 @@ body.is-dark .sec-label span {
   .hero-grid {
     grid-template-columns: 1fr;
     gap: 32px;
+  }
+  .name-big {
+    font-size: clamp(32px, 10.6vw, 88px);
   }
   .hero-visual {
     padding-inline: 10px;

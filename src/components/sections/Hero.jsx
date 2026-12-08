@@ -280,12 +280,12 @@ export default function Hero() {
 
           <h1 className="hero-name" aria-label={personalInfo.name}>
             <span className="name-big" id="nameBig" aria-hidden="true">
-              {[...personalInfo.firstName].map((ch, idx) => (
-                <span key={idx}>{ch}</span>
+              {[...personalInfo.name].map((ch, idx) => (
+                <span key={idx}>{ch === ' ' ? '\u00A0' : ch}</span>
               ))}
             </span>
             <span className="name-tape">
-              <ScrambleText text={`${personalInfo.restName} · AI/ML & Full-Stack`} duration={1000} />
+              <ScrambleText text={personalInfo.role} duration={1000} />
             </span>
           </h1>
 
