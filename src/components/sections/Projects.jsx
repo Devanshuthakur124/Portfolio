@@ -115,12 +115,12 @@ export default function Projects() {
               <ScrambleText text="Things I've Built." />
             </h2>
             <p className="sec-sub">
-              Production builds across collaborative RAG research, autonomous backend APIs, full-stack SaaS, desktop voice AI, and machine learning.
+              Production builds across collaborative RAG research, autonomous backend APIs, full-stack SaaS, desktop &amp; mobile apps, and machine learning.
             </p>
           </div>
 
           <div className="hwork-counter self-start md:self-auto">
-            <span>01</span> / <span>0{projects.length}</span>
+            <span>01</span> / <span>{String(projects.length).padStart(2, '0')}</span>
           </div>
         </div>
 
@@ -204,30 +204,34 @@ export default function Projects() {
         {/* [01.b] Workbench & Hosted Resume PDF */}
         <div className="pt-8">
           <div className="sec-label">
-            <span>[01.b]</span> Workbench &amp; CV
+            <span>[01.b]</span> {workbenchProjects.length > 0 ? 'Workbench & CV' : 'Curriculum Vitae'}
           </div>
-          <h3 className="bench-title">Additional Builds &amp; Resume</h3>
+          <h3 className="bench-title">
+            {workbenchProjects.length > 0 ? 'Additional Builds & Resume' : 'Resume'}
+          </h3>
 
-          <div className="rows mb-10">
-            {workbenchProjects.map((item, idx) => (
-              <div key={item.name} className="bench-row">
-                <span className="font-mono text-xs opacity-60">0{idx + 1}</span>
-                <span className="px-font text-2xl">{item.name}</span>
-                <span className="text-sm opacity-80">{item.what}</span>
-                <span className="font-mono text-xs opacity-70 hidden lg:block">{item.stack}</span>
-                <div className="flex justify-end gap-2">
-                  <a
-                    href={item.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="plink"
-                  >
-                    Source ↗
-                  </a>
+          {workbenchProjects.length > 0 && (
+            <div className="rows mb-10">
+              {workbenchProjects.map((item, idx) => (
+                <div key={item.name} className="bench-row">
+                  <span className="font-mono text-xs opacity-60">0{idx + 1}</span>
+                  <span className="px-font text-2xl">{item.name}</span>
+                  <span className="text-sm opacity-80">{item.what}</span>
+                  <span className="font-mono text-xs opacity-70 hidden lg:block">{item.stack}</span>
+                  <div className="flex justify-end gap-2">
+                    <a
+                      href={item.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="plink"
+                    >
+                      Source ↗
+                    </a>
+                  </div>
                 </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
 
           {/* Resume PDF Direct Access Card */}
           <div

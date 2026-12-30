@@ -199,19 +199,56 @@ export const projects = [
     demo: "",
     featured: true,
   },
+  {
+    id: "news-application",
+    number: "09",
+    tone: "neon",
+    sprite: "screen",
+    title: "News Application",
+    category: "Mobile Development | Android | Java",
+    tags: ["Android", "Java", "NewsAPI"],
+    description:
+      "Clean, minimal Android news reader built in Java (Min SDK 24, Target SDK 34) delivering real-time Indian top headlines from NewsAPI with RecyclerView cards and a built-in WebView browser.",
+    longDescription:
+      "News Application fetches live top headlines for India from NewsAPI's top-headlines endpoint and renders scrollable article cards with network-loaded thumbnails, titles, descriptions, authors, and publish dates. Tapping any headline launches the full story inside a built-in WebView activity without leaving the app.",
+    features: [
+      "Live Indian top headlines via NewsAPI (/v2/top-headlines?country=in)",
+      "Scrollable RecyclerView cards with images, titles, authors & dates",
+      "Built-in WebView browser (WebActivity) for full in-app reading",
+      "Fast Android Networking & Jackson JSON parsing with ProgressBar state",
+      "Structured Java Android architecture targeting SDK 24–34",
+    ],
+    tech: ["Java", "Android SDK", "NewsAPI", "RecyclerView", "WebView", "Jackson", "Volley"],
+    image: "/images/news-app.svg",
+    github: "https://github.com/Devanshuthakur124/News-Application",
+    demo: "",
+    featured: true,
+  },
+  {
+    id: "agc-library-management",
+    number: "10",
+    tone: "butter",
+    sprite: "db",
+    title: "AGC Library Management System",
+    category: "Frontend Web App | Vanilla JS | LocalStorage",
+    tags: ["Web App", "JavaScript", "HTML5"],
+    description:
+      "Zero-server, single-file (LMS.html) library management dashboard built with HTML5, CSS3, and Vanilla JavaScript — featuring book catalogues, bulk add, borrow/return tracking, overdue fines, analytics, and localStorage persistence.",
+    longDescription:
+      "Designed as a self-contained single-file browser application requiring no backend or installation, AGC Library Management System brings full library operations into a dark gold/amber UI with animated Canvas particles. Supports catalogue CRUD with Bulk Add, issue/return tracking, duplicate-borrow prevention, reservations, automatic overdue fine calculation, global search, reports, JSON export, and a built-in AI helper chat.",
+    features: [
+      "Single-file LMS.html dashboard with zero setup & localStorage persistence",
+      "Book catalogue CRUD, Bulk Add, detail drawer & instant global search",
+      "Issue/return tracking, reservations & automatic per-day overdue fines",
+      "Reports & analytics with genre distribution, top books & fine revenue",
+      "Built-in local AI Assistant quick-prompts & one-click JSON data export",
+    ],
+    tech: ["HTML5", "CSS3", "JavaScript", "localStorage", "Canvas API"],
+    image: "/images/agc-lms.svg",
+    github: "https://github.com/Devanshuthakur124/Library-Management-System",
+    demo: "",
+    featured: true,
+  },
 ];
 
-export const workbenchProjects = [
-  {
-    name: "News Application (Android)",
-    what: "Minimal Java Android app fetching real-time Indian headlines via NewsAPI with RecyclerView cards and built-in WebView.",
-    stack: "Java · Android SDK · NewsAPI · WebView",
-    github: "https://github.com/Devanshuthakur124/News-Application",
-  },
-  {
-    name: "AGC Library Management System",
-    what: "Single-file browser-based library management dashboard with catalogue search, bulk add, borrow/issue tracking & localStorage persistence.",
-    stack: "HTML5 · CSS3 · Vanilla JavaScript",
-    github: "https://github.com/Devanshuthakur124/Library-Management-System",
-  },
-];
+export const workbenchProjects = [];
