@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <radialGradient id="avaBg" cx="35%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#0F2540"/>
+      <stop offset="52%" stop-color="#0E121B"/>
+      <stop offset="100%" stop-color="#08090D"/>
+    </radialGradient>
+    <radialGradient id="avaGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#61DAFB" stop-opacity="0.38"/>
+      <stop offset="55%" stop-color="#7295FF" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#7295FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="avaSpark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#61DAFB"/>
+      <stop offset="100%" stop-color="#A78BFA"/>
+    </linearGradient>
+    <filter id="avaBlur"><feGaussianBlur stdDeviation="24"/></filter>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#avaBg)"/>
+  <g stroke="rgba(97,218,251,0.06)" stroke-width="1">
+    <path d="M0 90 H800 M0 180 H800 M0 270 H800 M0 360 H800"/>
+    <path d="M160 0 V450 M320 0 V450 M480 0 V450 M640 0 V450"/>
+  </g>
+
+  <!-- Left: Voice Orb + Audio Waveform -->
+  <circle cx="215" cy="215" r="165" fill="url(#avaGlow)" filter="url(#avaBlur)"/>
+  <circle cx="215" cy="215" r="102" stroke="#61DAFB" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <circle cx="215" cy="215" r="78" stroke="#7295FF" stroke-opacity="0.38" stroke-width="2"/>
+  <circle cx="215" cy="215" r="56" fill="#0B1120" stroke="#61DAFB" stroke-width="3"/>
+  <!-- Sparkle icon echoing the real desktop GUI -->
+  <path d="M215 184 L222 208 L246 215 L222 222 L215 246 L208 222 L184 215 L208 208 Z" fill="url(#avaSpark)"/>
+  <circle cx="236" cy="196" r="4" fill="#3BFF5B"/>
+
+  <!-- Audio Waveform Bars -->
+  <g fill="#61DAFB">
+    <rect x="115" y="348" width="8" height="16" rx="4" opacity="0.5"/>
+    <rect x="131" y="338" width="8" height="36" rx="4" opacity="0.7"/>
+    <rect x="147" y="326" width="8" height="60" rx="4" fill="#3BFF5B"/>
+    <rect x="163" y="334" width="8" height="44" rx="4"/>
+    <rect x="179" y="318" width="8" height="76" rx="4" fill="#7295FF"/>
+    <rect x="195" y="330" width="8" height="52" rx="4"/>
+    <rect x="211" y="312" width="8" height="88" rx="4" fill="#3BFF5B"/>
+    <rect x="227" y="328" width="8" height="56" rx="4" fill="#A78BFA"/>
+    <rect x="243" y="322" width="8" height="68" rx="4"/>
+    <rect x="259" y="336" width="8" height="40" rx="4" fill="#7295FF"/>
+    <rect x="275" y="342" width="8" height="28" rx="4" opacity="0.7"/>
+    <rect x="291" y="348" width="8" height="16" rx="4" opacity="0.5"/>
+    <rect x="307" y="352" width="8" height="8" rx="4" opacity="0.4"/>
+  </g>
+
+  <!-- Right: Desktop Assistant Console Panel -->
+  <rect x="380" y="68" width="352" height="314" rx="12" fill="rgba(12,16,24,0.94)" stroke="rgba(97,218,251,0.45)" stroke-width="2"/>
+  <rect x="380" y="68" width="352" height="38" rx="12" fill="rgba(97,218,251,0.12)"/>
+  <circle cx="404" cy="87" r="5" fill="#3BFF5B"/>
+  <circle cx="422" cy="87" r="5" fill="#FFE98A"/>
+  <circle cx="440" cy="87" r="5" fill="#7295FF"/>
+  <text x="462" y="91" fill="#E2E8F0" font-family="monospace" font-size="11" font-weight="700">ai_assistant // gui.py</text>
+  <rect x="650" y="76" width="66" height="22" rx="11" fill="rgba(59,255,91,0.16)" stroke="#3BFF5B" stroke-width="1"/>
+  <text x="683" y="91" text-anchor="middle" fill="#3BFF5B" font-family="monospace" font-size="9.5" font-weight="700">● READY</text>
+
+  <!-- Transcript Rows -->
+  <rect x="404" y="124" width="304" height="38" rx="7" fill="rgba(114,149,255,0.14)" stroke="rgba(114,149,255,0.35)"/>
+  <text x="420" y="147" fill="#E2E8F0" font-family="monospace" font-size="11">&gt; "open youtube" · "weather"</text>
+
+  <rect x="404" y="174" width="304" height="38" rx="7" fill="rgba(59,255,91,0.1)" stroke="rgba(59,255,91,0.35)"/>
+  <text x="420" y="197" fill="#3BFF5B" font-family="monospace" font-size="11">TTS: Offline speech via pyttsx3</text>
+
+  <rect x="404" y="224" width="304" height="38" rx="7" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)"/>
+  <text x="420" y="247" fill="#CBD5E1" font-family="monospace" font-size="10.5">play music · time now · shutdown</text>
+
+  <!-- Buttons echoing the real Tkinter GUI (Ask / Send / Clear) -->
+  <rect x="404" y="280" width="94" height="34" rx="6" fill="#2563EB"/>
+  <text x="451" y="301" text-anchor="middle" fill="#FFFFFF" font-family="monospace" font-size="11" font-weight="700">✦ Ask</text>
+
+  <rect x="509" y="280" width="94" height="34" rx="6" fill="#06B6D4"/>
+  <text x="556" y="301" text-anchor="middle" fill="#08090D" font-family="monospace" font-size="11" font-weight="700">Send</text>
+
+  <rect x="614" y="280" width="94" height="34" rx="6" fill="#1E293B" stroke="rgba(255,255,255,0.22)"/>
+  <text x="661" y="301" text-anchor="middle" fill="#E2E8F0" font-family="monospace" font-size="11" font-weight="700">Clear</text>
+
+  <text x="556" y="352" text-anchor="middle" fill="#94A3B8" font-family="monospace" font-size="10">Python · SpeechRecognition · PyAudio · Tkinter</text>
+</svg>

@@ -115,7 +115,7 @@ export default function Projects() {
               <ScrambleText text="Things I've Built." />
             </h2>
             <p className="sec-sub">
-              Production builds across AI accessibility, autonomous backend APIs, microservices cloud storage, and machine learning.
+              Production builds across collaborative RAG research, autonomous backend APIs, full-stack SaaS, desktop voice AI, and machine learning.
             </p>
           </div>
 

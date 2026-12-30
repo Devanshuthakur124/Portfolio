@@ -25,8 +25,33 @@ export const projects = [
     featured: true,
   },
   {
-    id: "api-engine",
+    id: "docly",
     number: "02",
+    tone: "butter",
+    sprite: "screen",
+    title: "Docly",
+    category: "AI Research | Collaboration Project | Advanced RAG",
+    tags: ["Collab · RAG", "ChromaDB", "Groq LPU"],
+    description:
+      "Collaborative AI research and documental intelligence platform built with React.js, FastAPI, ChromaDB HNSW, and Groq Llama 3.3 70B — evaluating multi-column IEEE PDFs with 96.4% faithfulness and grounded [Page N] citations.",
+    longDescription:
+      "Docly is a collaborative Advanced RAG platform built to accelerate scientific literature review across complex multi-column PDFs. Evaluated on 50 benchmark IEEE papers, it pairs 384-dim all-MiniLM-L6-v2 ChromaDB HNSW indexing with Groq LPU streaming (Llama 3.3 70B at >300 tok/s) for strict [Page N] citation grounding, alongside an Academic Media Studio for automated PowerPoint decks, Mermaid.js diagrams, and CrossRef / Semantic Scholar bibliographic verification.",
+    features: [
+      "Collaborative project reducing paper synthesis time by 78.4% across 50 IEEE papers",
+      "ChromaDB HNSW vector indexing (all-MiniLM-L6-v2) with 96.4% faithfulness & 94.8% relevance",
+      "Groq LPU Llama 3.3 70B streaming (>300 tok/s) with deterministic [Page N] citations",
+      "Academic Media Studio generating PowerPoint (.pptx) decks & Mermaid.js diagrams",
+      "CrossRef & Semantic Scholar bibliographic verification pipeline",
+    ],
+    tech: ["React.js", "FastAPI", "ChromaDB", "Groq LPU", "Python", "RAG"],
+    image: "/images/docly.svg",
+    github: "",
+    demo: "",
+    featured: true,
+  },
+  {
+    id: "api-engine",
+    number: "03",
     tone: "ink",
     sprite: "route",
     title: "Dynamic API Engine",
@@ -51,8 +76,8 @@ export const projects = [
   },
   {
     id: "sums",
-    number: "03",
-    tone: "butter",
+    number: "04",
+    tone: "white",
     sprite: "server",
     title: "Smart User Management",
     category: "Full-Stack SaaS | Cognifyz Internship | RBAC & Redis",
@@ -76,8 +101,8 @@ export const projects = [
   },
   {
     id: "clearspeak",
-    number: "04",
-    tone: "white",
+    number: "05",
+    tone: "neon",
     sprite: "chat",
     title: "ClearSpeak",
     category: "Artificial Intelligence | Accessibility | Computer Vision",
@@ -101,8 +126,8 @@ export const projects = [
   },
   {
     id: "dropix",
-    number: "05",
-    tone: "neon",
+    number: "06",
+    tone: "butter",
     sprite: "drop",
     title: "Dropix",
     category: "Full-Stack Development | Cloud Storage",
@@ -125,9 +150,34 @@ export const projects = [
     featured: true,
   },
   {
-    id: "movie-rating",
-    number: "06",
+    id: "ai-virtual-assistant",
+    number: "07",
     tone: "ink",
+    sprite: "terminal",
+    title: "AI Virtual Assistant",
+    category: "Desktop AI | Voice Automation | Python",
+    tags: ["Desktop AI", "Python", "Voice"],
+    description:
+      "Voice- and text-controlled desktop AI assistant built with Python, Tkinter GUI, SpeechRecognition, PyAudio, and offline pyttsx3 TTS to execute desktop automation commands, live weather lookups, media playback, and web actions.",
+    longDescription:
+      "A Python desktop assistant combining a clean Tkinter GUI (Ask voice button, Send text input, Clear transcript, and Ready status indicator) with SpeechRecognition microphone input and offline pyttsx3 text-to-speech. Handles voice and keyword commands including Google/YouTube launching, live weather lookups, music playback from local files, time queries, conversational replies, and system shutdown.",
+    features: [
+      "Dual-mode Tkinter desktop GUI supporting voice ('Ask') and text ('Send') input",
+      "Microphone capture via SpeechRecognition & PyAudio with spoken error handling",
+      "Offline text-to-speech output powered by pyttsx3",
+      "Automates weather lookup, YouTube/Google launch, local music playback & time checks",
+      "Modular architecture separating GUI, speech I/O, weather, and command actions",
+    ],
+    tech: ["Python", "SpeechRecognition", "Pyttsx3", "PyAudio", "Tkinter", "Requests"],
+    image: "/images/ai-virtual-assistant.svg",
+    github: "https://github.com/Devanshuthakur124/Ai-Virtual-Assistant",
+    demo: "",
+    featured: true,
+  },
+  {
+    id: "movie-rating",
+    number: "08",
+    tone: "white",
     sprite: "screen",
     title: "Movie Rating Prediction",
     category: "Machine Learning | Data Science",
@@ -152,18 +202,6 @@ export const projects = [
 ];
 
 export const workbenchProjects = [
-  {
-    name: "Docly — AI Research & RAG Platform",
-    what: "Enterprise Advanced RAG platform indexing 50+ IEEE papers with ChromaDB HNSW and Groq Llama 3.3 70B (>300 tok/s, 96.4% faithfulness).",
-    stack: "React.js · FastAPI · ChromaDB · Groq LPU · Python",
-    github: "https://github.com/Devanshuthakur124",
-  },
-  {
-    name: "AI Virtual Assistant",
-    what: "Voice-controlled desktop AI assistant executing OS automation commands using Python SpeechRecognition and offline pyttsx3.",
-    stack: "Python · SpeechRecognition · Pyttsx3 · AI",
-    github: "https://github.com/Devanshuthakur124/Ai-Virtual-Assistant",
-  },
   {
     name: "News Application (Android)",
     what: "Minimal Java Android app fetching real-time Indian headlines via NewsAPI with RecyclerView cards and built-in WebView.",

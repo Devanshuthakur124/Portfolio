@@ -20,11 +20,19 @@ function replyToQuery(q) {
     if (p) return `**${p.title}**: ${p.description} Built with ${p.tech.join(', ')}.`
   }
   if (/(sums|smart user)/.test(s)) {
-    const p = projects.find((x) => x.id === 'smart-user-management')
+    const p = projects.find((x) => x.id === 'sums')
     if (p) return `**${p.title}**: ${p.description} Built with ${p.tech.join(', ')}.`
   }
   if (/(api engine|dynamic api|playwright)/.test(s)) {
-    const p = projects.find((x) => x.id === 'dynamic-api-engine' || x.id === 'api-engine') || projects[1]
+    const p = projects.find((x) => x.id === 'api-engine')
+    if (p) return `**${p.title}**: ${p.description} Built with ${p.tech.join(', ')}.`
+  }
+  if (/(docly|ieee)/.test(s)) {
+    const p = projects.find((x) => x.id === 'docly')
+    if (p) return `**${p.title} (Collaboration Project)**: ${p.description} Built with ${p.tech.join(', ')}.`
+  }
+  if (/(assistant|voice|speech|pyttsx3)/.test(s)) {
+    const p = projects.find((x) => x.id === 'ai-virtual-assistant')
     if (p) return `**${p.title}**: ${p.description} Built with ${p.tech.join(', ')}.`
   }
   if (/(news|android)/.test(s)) {
@@ -34,15 +42,19 @@ function replyToQuery(q) {
     return '**AGC Library Management System**: Single-file HTML5/CSS3/Vanilla JS web app featuring catalog management, live search, borrow/return workflows, and localStorage persistence.'
   }
   for (const p of allProjects) {
-    if (s.includes(p.title.toLowerCase()) || s.includes(p.id.replace(/-/g, ' '))) {
-      return `**${p.title}**: ${p.description} Built with ${p.tech.join(', ')}.`
+    const title = p.title || p.name || ''
+    const idText = p.id ? p.id.replace(/-/g, ' ') : ''
+    if ((title && s.includes(title.toLowerCase())) || (idText && s.includes(idText))) {
+      const desc = p.description || p.what || ''
+      const stack = Array.isArray(p.tech) ? p.tech.join(', ') : p.stack || ''
+      return `**${title}**: ${desc} Built with ${stack}.`
     }
   }
   if (/(cognifyz|experience|work history|intern)/.test(s) && !/(available|open to|hire)/.test(s)) {
     return '**Cognifyz Technologies (Full-Stack Development Intern, 2026)**: Completed all 8 progressive engineering tasks building the Smart User Management System (SUMS) with React 18, Node.js/Express, MongoDB, JWT RBAC, GitHub OAuth & Redis.'
   }
   if (/(docly|rag|research|ieee)/.test(s)) {
-    return '**Docly**: An enterprise Advanced RAG platform evaluating multi-column PDF retrieval across 50 IEEE benchmark papers with ChromaDB HNSW and Groq Llama 3.3 70B (96.4% faithfulness score). Also check out **RepoPilot AI** for multi-language codebase RAG.'
+    return '**Docly (Collaboration Project)**: An Advanced RAG research platform evaluating multi-column PDF retrieval across 50 IEEE benchmark papers with ChromaDB HNSW and Groq Llama 3.3 70B (96.4% faithfulness score, >300 tok/s, [Page N] citations). Also check out **RepoPilot AI** for multi-language codebase RAG.'
   }
   if (/(skill|stack|tech|python|react|django|fastapi|typescript|redis|java)/.test(s)) {
     return skillCategories.map((c) => `**${c.label}**: ${c.skills.map((k) => k.name).join(', ')}`).join('\n')
