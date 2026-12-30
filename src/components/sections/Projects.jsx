@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { X, ExternalLink, FileText, Download } from 'lucide-react'
+import { X, ExternalLink } from 'lucide-react'
 import { FaGithub } from 'react-icons/fa'
 import { projects, workbenchProjects } from '../../data/projects'
-import { personalInfo } from '../../data/personalInfo'
 import { PixelSprite, ScrambleText } from '../PixelSprite'
 import { FadeInUp } from '../ui/Motion'
+import Resume from './Resume'
 
 function ProjectModal({ project, onClose }) {
   return (
@@ -233,42 +233,8 @@ export default function Projects() {
             </div>
           )}
 
-          {/* Resume PDF Direct Access Card */}
-          <div
-            id="resume"
-            className="ach flex flex-col md:flex-row md:items-center justify-between gap-6"
-          >
-            <div className="flex items-start gap-4">
-              <div className="w-12 h-12 border-2 border-[#0b0b09] bg-[#3bff5b] flex items-center justify-center shrink-0">
-                <FileText size={22} className="text-[#0b0b09]" />
-              </div>
-              <div>
-                <span className="ach-label">Curriculum Vitae</span>
-                <h4 className="px-font text-3xl mt-2">Devanshu_Thakur_Resume.pdf</h4>
-                <p className="text-sm text-[#5d5843] mt-1">
-                  View or download my complete resume PDF directly — covers RAG pipelines, full-stack builds, NPTEL certifications, and academic credentials.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap gap-3 shrink-0">
-              <a
-                href={personalInfo.resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-brutal btn-ink"
-              >
-                <ExternalLink size={15} /> View Resume ↗
-              </a>
-              <a
-                href={personalInfo.resumeUrl}
-                download="Devanshu_Thakur_Resume.pdf"
-                className="btn-brutal btn-line"
-              >
-                <Download size={15} /> Download PDF
-              </a>
-            </div>
-          </div>
+          {/* Refined Animated Resume PDF Vault */}
+          <Resume />
         </div>
       </div>
 
