@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <radialGradient id="sumsBg" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#1E1B4B"/>
+      <stop offset="60%" stop-color="#11131B"/>
+      <stop offset="100%" stop-color="#08090D"/>
+    </radialGradient>
+    <radialGradient id="sumsGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7295FF" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#7295FF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur20"><feGaussianBlur stdDeviation="20"/></filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#sumsBg)"/>
+  <g stroke="rgba(255,255,255,0.04)" stroke-width="1">
+    <path d="M0 90 H800 M0 180 H800 M0 270 H800 M0 360 H800"/>
+    <path d="M160 0 V450 M320 0 V450 M480 0 V450 M640 0 V450"/>
+  </g>
+  <circle cx="400" cy="225" r="210" fill="url(#sumsGlow)" filter="url(#blur20)"/>
+
+  <!-- Dashboard Window -->
+  <rect x="90" y="65" width="620" height="320" rx="14" fill="rgba(17,19,27,0.92)" stroke="rgba(114,149,255,0.5)" stroke-width="2"/>
+  <rect x="90" y="65" width="620" height="38" rx="14" fill="rgba(114,149,255,0.12)"/>
+  <circle cx="116" cy="84" r="5" fill="#3BFF5B"/>
+  <circle cx="134" cy="84" r="5" fill="#FFE98A"/>
+  <circle cx="152" cy="84" r="5" fill="#7295FF"/>
+  <text x="178" y="88" fill="#E2E8F0" font-family="monospace" font-size="12" font-weight="700">SUMS // JWT RBAC + GITHUB OAUTH + REDIS</text>
+
+  <!-- Sidebar -->
+  <rect x="108" y="120" width="150" height="245" rx="8" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)"/>
+  <rect x="122" y="138" width="122" height="28" rx="5" fill="#3BFF5B"/>
+  <text x="183" y="156" text-anchor="middle" fill="#0B0B09" font-family="monospace" font-size="11" font-weight="700">USERS RBAC</text>
+  <rect x="122" y="178" width="122" height="24" rx="5" fill="rgba(255,255,255,0.06)"/>
+  <text x="183" y="194" text-anchor="middle" fill="#CBD5E1" font-family="monospace" font-size="10">OAUTH 2.0</text>
+  <rect x="122" y="212" width="122" height="24" rx="5" fill="rgba(255,255,255,0.06)"/>
+  <text x="183" y="228" text-anchor="middle" fill="#CBD5E1" font-family="monospace" font-size="10">REDIS CACHE</text>
+  <rect x="122" y="246" width="122" height="24" rx="5" fill="rgba(255,255,255,0.06)"/>
+  <text x="183" y="262" text-anchor="middle" fill="#CBD5E1" font-family="monospace" font-size="10">JOB QUEUE</text>
+
+  <!-- User Cards -->
+  <g>
+    <rect x="278" y="120" width="412" height="70" rx="8" fill="rgba(255,255,255,0.04)" stroke="rgba(59,255,91,0.4)"/>
+    <circle cx="314" cy="155" r="18" fill="#7295FF"/>
+    <rect x="346" y="140" width="160" height="10" rx="4" fill="#F8FAFC"/>
+    <rect x="346" y="160" width="110" height="8" rx="4" fill="#94A3B8"/>
+    <rect x="592" y="143" width="80" height="24" rx="5" fill="#3BFF5B"/>
+    <text x="632" y="159" text-anchor="middle" fill="#0B0B09" font-family="monospace" font-size="10" font-weight="700">ADMIN</text>
+
+    <rect x="278" y="206" width="412" height="70" rx="8" fill="rgba(255,255,255,0.04)" stroke="rgba(114,149,255,0.3)"/>
+    <circle cx="314" cy="241" r="18" fill="#A78BFA"/>
+    <rect x="346" y="226" width="140" height="10" rx="4" fill="#F8FAFC"/>
+    <rect x="346" y="246" width="125" height="8" rx="4" fill="#94A3B8"/>
+    <rect x="592" y="229" width="80" height="24" rx="5" fill="#7295FF"/>
+    <text x="632" y="245" text-anchor="middle" fill="#0B0B09" font-family="monospace" font-size="10" font-weight="700">MEMBER</text>
+
+    <rect x="278" y="292" width="412" height="73" rx="8" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.1)"/>
+    <text x="298" y="324" fill="#3BFF5B" font-family="monospace" font-size="12" font-weight="700">COGNIFYZ INTERNSHIP · TASKS 1–8</text>
+    <text x="298" y="346" fill="#94A3B8" font-family="monospace" font-size="11">React 18 · Express · MongoDB · JWT · Redis</text>
+  </g>
+</svg>

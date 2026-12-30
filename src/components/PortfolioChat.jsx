@@ -1,27 +1,50 @@
 import { useState, useRef, useEffect } from 'react'
 import { MessageSquare, X, Send } from 'lucide-react'
 import { personalInfo } from '../data/personalInfo'
-import { projects } from '../data/projects'
+import { projects, workbenchProjects } from '../data/projects'
 import { skillCategories } from '../data/skills'
 
 const suggestions = [
-  'Tell me about ClearSpeak',
+  'Tell me about RepoPilot AI',
+  'Smart User Management (SUMS)',
   'What is his tech stack?',
-  'Is he open to internships?',
   'How can I contact him?',
 ]
 
+const allProjects = [...projects, ...workbenchProjects]
+
 function replyToQuery(q) {
   const s = q.toLowerCase()
-  for (const p of projects) {
-    if (s.includes(p.title.toLowerCase()) || s.includes(p.id.replace('-', ' '))) {
+  if (/(repopilot|repo pilot|tree-sitter|qdrant)/.test(s)) {
+    const p = projects.find((x) => x.id === 'repopilot-ai')
+    if (p) return `**${p.title}**: ${p.description} Built with ${p.tech.join(', ')}.`
+  }
+  if (/(sums|smart user)/.test(s)) {
+    const p = projects.find((x) => x.id === 'smart-user-management')
+    if (p) return `**${p.title}**: ${p.description} Built with ${p.tech.join(', ')}.`
+  }
+  if (/(api engine|dynamic api|playwright)/.test(s)) {
+    const p = projects.find((x) => x.id === 'dynamic-api-engine' || x.id === 'api-engine') || projects[1]
+    if (p) return `**${p.title}**: ${p.description} Built with ${p.tech.join(', ')}.`
+  }
+  if (/(news|android)/.test(s)) {
+    return '**News Application (Android)**: Native Android Java news reader (Min SDK 24, Target SDK 34) integrating NewsAPI with RecyclerView cards and an in-app WebView.'
+  }
+  if (/(library|agc)/.test(s)) {
+    return '**AGC Library Management System**: Single-file HTML5/CSS3/Vanilla JS web app featuring catalog management, live search, borrow/return workflows, and localStorage persistence.'
+  }
+  for (const p of allProjects) {
+    if (s.includes(p.title.toLowerCase()) || s.includes(p.id.replace(/-/g, ' '))) {
       return `**${p.title}**: ${p.description} Built with ${p.tech.join(', ')}.`
     }
   }
-  if (/(docly|rag|research|ieee)/.test(s)) {
-    return '**Docly**: An enterprise Advanced RAG platform evaluating multi-column PDF retrieval across 50 IEEE benchmark papers with ChromaDB HNSW and Groq Llama 3.3 70B (96.4% faithfulness score).'
+  if (/(cognifyz|experience|work history|intern)/.test(s) && !/(available|open to|hire)/.test(s)) {
+    return '**Cognifyz Technologies (Full-Stack Development Intern, 2026)**: Completed all 8 progressive engineering tasks building the Smart User Management System (SUMS) with React 18, Node.js/Express, MongoDB, JWT RBAC, GitHub OAuth & Redis.'
   }
-  if (/(skill|stack|tech|python|react|django|fastapi)/.test(s)) {
+  if (/(docly|rag|research|ieee)/.test(s)) {
+    return '**Docly**: An enterprise Advanced RAG platform evaluating multi-column PDF retrieval across 50 IEEE benchmark papers with ChromaDB HNSW and Groq Llama 3.3 70B (96.4% faithfulness score). Also check out **RepoPilot AI** for multi-language codebase RAG.'
+  }
+  if (/(skill|stack|tech|python|react|django|fastapi|typescript|redis|java)/.test(s)) {
     return skillCategories.map((c) => `**${c.label}**: ${c.skills.map((k) => k.name).join(', ')}`).join('\n')
   }
   if (/(hire|intern|available|contact|email|phone|reach)/.test(s)) {
@@ -33,7 +56,7 @@ function replyToQuery(q) {
   if (/(resume|cv|pdf)/.test(s)) {
     return `You can view or download Devanshu's full resume PDF at /Devanshu_Thakur_Resume.pdf or click "Resume ↗" in the top bar.`
   }
-  return `I can tell you about Devanshu's projects (ClearSpeak, API Engine, Dropix, Docly), tech stack, education, or how to reach him. Try one of the prompts below!`
+  return `I can tell you about Devanshu's 9 GitHub repositories (RepoPilot AI, Dynamic API Engine, SUMS, ClearSpeak, Dropix, Docly, News App, AGC Library), his Cognifyz internship, tech stack, or how to reach him.`
 }
 
 export default function PortfolioChat() {

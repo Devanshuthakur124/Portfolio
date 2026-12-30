@@ -4,7 +4,7 @@ import { FadeInUp } from '../ui/Motion'
 const stats = [
   { count: 50, suffix: '+', label: 'IEEE benchmark papers evaluated via Docly RAG', neon: false },
   { count: 96, suffix: '%', label: 'Verified RAG faithfulness score with ChromaDB', neon: true },
-  { count: 7, suffix: '+', label: 'Public repositories maintained on GitHub', neon: false },
+  { count: 9, suffix: '', label: 'Public repositories maintained on GitHub', neon: false },
   { count: 27, suffix: '', prefix: "'", label: 'Expected B.Tech CSE (AI & ML) graduation', neon: false },
 ]
 
@@ -64,12 +64,12 @@ export default function About() {
         <div className="approach-cols">
           <FadeInUp>
             <p>
-              I'm <strong>Devanshu Thakur</strong>, a Computer Science Engineering (AI &amp; ML) student who enjoys building software from first principles — from <strong>RAG pipelines and vector databases</strong> to responsive React interfaces.
+              I'm <strong>Devanshu Thakur</strong>, a Computer Science Engineering (AI &amp; ML) student who enjoys building software from first principles — from <strong>Tree-sitter &amp; Qdrant RAG pipelines</strong> to responsive React &amp; TypeScript interfaces.
             </p>
           </FadeInUp>
           <FadeInUp delay={0.1}>
             <p>
-              Whether it's bridging Indian Sign Language accessibility with <strong>Groq Llama-3</strong>, automating REST APIs with autonomous sub-agents, or scaling <strong>FastAPI &amp; Django</strong> microservices, I believe in learning by shipping real software.
+              Whether it's bridging Indian Sign Language accessibility with <strong>Groq Llama-3</strong>, automating REST APIs with Playwright sub-agents, or shipping <strong>Cognifyz full-stack RBAC &amp; Redis</strong> systems, I believe in learning by shipping real software.
             </p>
           </FadeInUp>
         </div>

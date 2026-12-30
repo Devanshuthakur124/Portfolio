@@ -3,6 +3,23 @@ import { FadeInUp } from '../ui/Motion'
 
 const experiences = [
   {
+    save: 'SAVE_04',
+    period: '2026',
+    badge: 'Internship · Full-Stack',
+    current: false,
+    role: 'Full-Stack Development Intern',
+    company: 'Cognifyz Technologies',
+    place: 'Remote',
+    summary:
+      'Completed 8 progressive full-stack engineering tasks building the Smart User Management System (SUMS) from SSR forms to scalable cached APIs.',
+    points: [
+      'Engineered React 18 (Vite, React Router v7) & Node.js/Express architecture backed by MongoDB/Mongoose and EJS SSR workflows.',
+      'Implemented bcryptjs + JWT role-based access control (RBAC) alongside GitHub OAuth authentication.',
+      'Added Redis caching and background job queues with full CRUD management and interactive analytics dashboards.',
+    ],
+    skills: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'JWT Auth', 'Redis'],
+  },
+  {
     save: 'SAVE_03',
     period: '2025 — Present',
     badge: 'Research · AI Systems',
@@ -11,13 +28,13 @@ const experiences = [
     company: 'Independent & Open Source',
     place: 'Amritsar / Remote',
     summary:
-      'Building production-ready AI platforms and autonomous backend systems across 7+ public repositories.',
+      'Building production-ready AI platforms and autonomous backend systems across 9 public repositories on GitHub.',
     points: [
-      'Built ClearSpeak — bidirectional Indian Sign Language platform using real-time webcam gesture recognition and Groq Llama-3.',
-      'Co-architected Docly Advanced RAG platform evaluating multi-column PDF retrieval across 50 IEEE papers (96.4% faithfulness).',
-      'Engineered Dynamic API Engine using Django REST Framework & autonomous DOM sub-agents with Docker portability.',
+      'Built RepoPilot AI — Tree-sitter multi-language AST graph + Qdrant/BM25 hybrid RAG platform with Groq SSE streaming and file:line citations.',
+      'Engineered Dynamic API Engine using Django REST Framework, Playwright DOM automation, SSRF validation, and Docker portability.',
+      'Built ClearSpeak (Indian Sign Language + Groq Llama-3) and co-architected Docly RAG across 50 IEEE papers (96.4% faithfulness).',
     ],
-    skills: ['Python', 'FastAPI', 'Django REST', 'React.js', 'ChromaDB', 'Docker'],
+    skills: ['Python', 'FastAPI', 'Django REST', 'Qdrant', 'Tree-sitter', 'Docker'],
   },
   {
     save: 'SAVE_02',

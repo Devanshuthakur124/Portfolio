@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <radialGradient id="rpBg" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#14291E"/>
+      <stop offset="55%" stop-color="#0E1117"/>
+      <stop offset="100%" stop-color="#08090D"/>
+    </radialGradient>
+    <radialGradient id="rpGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3BFF5B" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#3BFF5B" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur24"><feGaussianBlur stdDeviation="24"/></filter>
+  </defs>
+  <rect width="800" height="450" fill="url(#rpBg)"/>
+  <g stroke="rgba(59,255,91,0.06)" stroke-width="1">
+    <path d="M0 90 H800 M0 180 H800 M0 270 H800 M0 360 H800"/>
+    <path d="M160 0 V450 M320 0 V450 M480 0 V450 M640 0 V450"/>
+  </g>
+  <circle cx="280" cy="225" r="190" fill="url(#rpGlow)" filter="url(#blur24)"/>
+
+  <!-- AST Tree Graph Left -->
+  <g stroke="#3BFF5B" stroke-opacity="0.6" stroke-width="2">
+    <line x1="200" y1="100" x2="120" y2="190"/>
+    <line x1="200" y1="100" x2="280" y2="190"/>
+    <line x1="120" y1="190" x2="80" y2="285"/>
+    <line x1="120" y1="190" x2="160" y2="285"/>
+    <line x1="280" y1="190" x2="240" y2="285"/>
+    <line x1="280" y1="190" x2="320" y2="285"/>
+    <line x1="280" y1="190" x2="430" y2="190" stroke-dasharray="6 5"/>
+  </g>
+  <g>
+    <rect x="172" y="78" width="56" height="40" rx="6" fill="#0B0B09" stroke="#3BFF5B" stroke-width="2.5"/>
+    <text x="200" y="103" text-anchor="middle" fill="#3BFF5B" font-family="monospace" font-size="12" font-weight="700">AST</text>
+    <circle cx="120" cy="190" r="14" fill="#0B0B09" stroke="#3BFF5B" stroke-width="2.5"/>
+    <circle cx="280" cy="190" r="14" fill="#0B0B09" stroke="#7295FF" stroke-width="2.5"/>
+    <circle cx="80" cy="285" r="10" fill="#3BFF5B"/>
+    <circle cx="160" cy="285" r="10" fill="#7295FF"/>
+    <circle cx="240" cy="285" r="10" fill="#3BFF5B"/>
+    <circle cx="320" cy="285" r="10" fill="#A78BFA"/>
+  </g>
+
+  <!-- Code Explorer + Vector Citations Panel Right -->
+  <rect x="420" y="75" width="320" height="300" rx="12" fill="rgba(22,22,19,0.9)" stroke="rgba(59,255,91,0.45)" stroke-width="2"/>
+  <rect x="420" y="75" width="320" height="34" rx="12" fill="rgba(59,255,91,0.12)"/>
+  <circle cx="442" cy="92" r="5" fill="#3BFF5B"/>
+  <circle cx="460" cy="92" r="5" fill="#FFE98A"/>
+  <circle cx="478" cy="92" r="5" fill="#7295FF"/>
+  <text x="500" y="96" fill="#E2E8F0" font-family="monospace" font-size="11">rag_pipeline.py:42-88</text>
+
+  <g font-family="monospace" font-size="12">
+    <text x="444" y="142" fill="#3BFF5B">def hybrid_rrf_search(query):</text>
+    <text x="458" y="168" fill="#94A3B8">dense = qdrant.search(vec)</text>
+    <text x="458" y="194" fill="#94A3B8">sparse = bm25_tokens(query)</text>
+    <text x="458" y="220" fill="#A78BFA">reranked = cross_encoder(...)</text>
+    <rect x="442" y="246" width="276" height="44" rx="6" fill="rgba(59,255,91,0.1)" stroke="#3BFF5B" stroke-width="1"/>
+    <text x="456" y="266" fill="#3BFF5B" font-size="11" font-weight="700">QDRANT + BM25 + GROQ SSE</text>
+    <text x="456" y="282" fill="#CBD5E1" font-size="10">9 Languages · AST Citations</text>
+    <rect x="442" y="306" width="128" height="32" rx="6" fill="#3BFF5B"/>
+    <text x="506" y="326" text-anchor="middle" fill="#0B0B09" font-size="11" font-weight="700">Tree-sitter</text>
+    <rect x="586" y="306" width="132" height="32" rx="6" fill="#1E293B" stroke="#7295FF"/>
+    <text x="652" y="326" text-anchor="middle" fill="#7295FF" font-size="11" font-weight="700">FastAPI + TS</text>
+  </g>
+</svg>
